@@ -29,6 +29,13 @@
 
   const status = form.querySelector('[data-form-status]');
   const submitButton = form.querySelector('button[type="submit"]');
+  const contactDestinations = {
+    WhatsApp: 'https://wa.me/2348143862263',
+    Instagram: 'https://www.instagram.com/cleverokpo?fqnt=bjU4eXR4dGdyaGhi',
+    Facebook: 'https://www.facebook.com/share/14ysw6FaHSc/',
+    X: 'https://x.com/cleverokpo',
+    TikTok: 'https://www.tiktok.com/@cleverokpo'
+  };
   if (!status || !submitButton) return;
 
   form.addEventListener('submit', async event => {
@@ -55,9 +62,20 @@
       const result = await response.json();
 
       if (response.ok && result.success) {
+        const preferredChannel = form.querySelector('[name="preferred_contact"]')?.value;
+        const destination = contactDestinations[preferredChannel];
         form.reset();
-        status.textContent = 'Thank you. Your enquiry has been received.';
+        status.textContent = 'Thank you. Your enquiry has been received at our studio email.';
         status.className = 'form-status success';
+        if (destination) {
+          const followUp = document.createElement('a');
+          followUp.href = destination;
+          followUp.target = '_blank';
+          followUp.rel = 'noopener noreferrer';
+          followUp.textContent = ` Continue the conversation on ${preferredChannel}.`;
+          followUp.className = 'form-followup-link';
+          status.appendChild(followUp);
+        }
       } else {
         status.textContent = result.message || 'Your enquiry could not be sent. Please try again.';
         status.className = 'form-status error';
