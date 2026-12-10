@@ -34,3 +34,13 @@
 .team-copy .team-tagline{color:#80683f!important;font-weight:700;font-size:.82rem!important;margin:0 0 12px}
 @media(max-width:900px){.team-grid{grid-template-columns:1fr}.team-card{grid-template-columns:180px 1fr}}
 @media(max-width:520px){.team-card{grid-template-columns:1fr}.team-portrait img{height:280px;min-height:0;object-position:center 28%}.team-copy{padding:23px}}
+
+
+/* Founder social links */
+.founder-socials,.studio-socials{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+.studio-socials{margin-top:12px}
+.socials-caption{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:3px}
+.social-icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--beige);background:#fff;color:var(--charcoal);font-size:1.1rem;transition:background .2s,border-color .2s,color .2s}
+.social-icon:hover{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.social-icon[aria-disabled="true"]{cursor:default;opacity:.82}
+.social-wordmark{line-height:1;font-weight:700}
