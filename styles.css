@@ -42,5 +42,10 @@
 .socials-caption{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:3px}
 .social-icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--beige);background:#fff;color:var(--charcoal);font-size:1.1rem;transition:background .2s,border-color .2s,color .2s}
 .social-icon:hover{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+/* Platform colours for CleverBright StoryWorks social links */
+.studio-socials .youtube-social{background:#ff0033;border-color:#ff0033;color:#fff}
+.studio-socials .youtube-social:hover{background:#cc0029;border-color:#cc0029;color:#fff}
+.studio-socials .tiktok-social{background:#111;border-color:#fff;color:#fff;text-shadow:-1.5px 0 #25f4ee,1.5px 0 #fe2c55}
+.studio-socials .tiktok-social:hover{background:#252525;border-color:#25f4ee;color:#fff}
 .social-icon[aria-disabled="true"]{cursor:default;opacity:.82}
 .social-wordmark{line-height:1;font-weight:700}
