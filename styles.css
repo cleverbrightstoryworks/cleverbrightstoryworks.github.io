@@ -25,15 +25,15 @@
 .team-intro{max-width:680px;color:var(--muted);margin:0 0 28px}
 .team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
 .team-card{display:grid;grid-template-columns:minmax(125px,.72fr) 1.5fr;background:var(--paper);border:1px solid var(--line);min-width:0}
-.team-portrait{min-height:100%;background:#e9e2d7;overflow:hidden}
-.team-portrait{display:flex;align-items:flex-start;justify-content:center;background:#111}.team-portrait img{width:100%;height:auto;max-height:440px;min-height:0;object-fit:contain;object-position:center top}
+.team-portrait{min-height:0;background:#111;overflow:visible;display:flex;align-items:flex-start;justify-content:center}
+.team-portrait{display:flex;align-items:flex-start;justify-content:center;background:#111;min-height:0;overflow:visible}.team-portrait img{display:block;width:100%;height:auto;max-height:none;min-height:0;object-fit:contain;object-position:center top}
 .team-copy{padding:25px 24px}
 .team-copy .eyebrow{font-size:.64rem;letter-spacing:.12em}
 .team-copy h3{font:600 2rem/1.05 var(--serif);margin:0 0 10px}
 .team-copy p:not(.eyebrow){color:var(--muted);font-size:.86rem;line-height:1.75}
 .team-copy .team-tagline{color:#80683f!important;font-weight:700;font-size:.82rem!important;margin:0 0 12px}
 @media(max-width:900px){.team-grid{grid-template-columns:1fr}.team-card{grid-template-columns:180px 1fr}}
-@media(max-width:520px){.team-card{grid-template-columns:1fr}.team-portrait img{height:auto;max-height:440px;min-height:0;object-position:center top}.team-copy{padding:23px}}
+@media(max-width:520px){.team-card{grid-template-columns:1fr}.team-portrait img{height:auto;max-height:none;min-height:0;object-position:center top}.team-copy{padding:23px}}
 
 
 /* Founder social links */
