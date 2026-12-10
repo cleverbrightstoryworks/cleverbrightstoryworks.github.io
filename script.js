@@ -8,12 +8,10 @@
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
     };
-
     toggle.addEventListener('click', () => {
       const isOpen = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(isOpen));
     });
-
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') closeMenu();
@@ -29,13 +27,34 @@
 
   const status = form.querySelector('[data-form-status]');
   const submitButton = form.querySelector('button[type="submit"]');
-  const contactDestinations = {
+  const channelSelect = form.querySelector('[name="preferred_contact"]');
+  const channelFields = {
+    WhatsApp: form.querySelector('[name="whatsapp_number"]'),
+    X: form.querySelector('[name="x_handle"]')
+  };
+  const destinations = {
     WhatsApp: 'https://wa.me/2348143862263',
     Instagram: 'https://www.instagram.com/cleverokpo?fqnt=bjU4eXR4dGdyaGhi',
     Facebook: 'https://www.facebook.com/share/14ysw6FaHSc/',
     X: 'https://x.com/cleverokpo',
     TikTok: 'https://www.tiktok.com/@cleverokpo'
   };
+
+  const updateChannelFields = () => {
+    const selected = channelSelect?.value || '';
+    form.querySelectorAll('[data-channel-detail]').forEach(section => {
+      const visible = section.dataset.channelDetail === selected;
+      section.hidden = !visible;
+      const input = section.querySelector('input');
+      if (input) {
+        input.required = visible;
+        if (!visible) input.value = '';
+      }
+    });
+  };
+  channelSelect?.addEventListener('change', updateChannelFields);
+  updateChannelFields();
+
   if (!status || !submitButton) return;
 
   form.addEventListener('submit', async event => {
@@ -62,19 +81,24 @@
       const result = await response.json();
 
       if (response.ok && result.success) {
-        const preferredChannel = form.querySelector('[name="preferred_contact"]')?.value;
-        const destination = contactDestinations[preferredChannel];
+        const preferredChannel = channelSelect?.value;
+        const destination = destinations[preferredChannel];
         form.reset();
-        status.textContent = 'Thank you. Your enquiry has been received at our studio email.';
+        updateChannelFields();
+        status.textContent = 'Thank you. Your enquiry has been received at our studio email. ';
         status.className = 'form-status success';
-        if (destination) {
+        if (preferredChannel === 'Email') {
+          status.append('We will reply using the email address you provided.');
+        } else if (destination) {
+          status.append('Continue the conversation with us on ');
           const followUp = document.createElement('a');
           followUp.href = destination;
           followUp.target = '_blank';
           followUp.rel = 'noopener noreferrer';
-          followUp.textContent = ` Continue the conversation on ${preferredChannel}.`;
+          followUp.textContent = preferredChannel;
           followUp.className = 'form-followup-link';
           status.appendChild(followUp);
+          status.append('.');
         }
       } else {
         status.textContent = result.message || 'Your enquiry could not be sent. Please try again.';
