@@ -81,6 +81,12 @@
       const result = await response.json();
 
       if (response.ok && result.success) {
+        // Record a lead only after Web3Forms confirms successful receipt.
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', {
+            method: 'website_contact_form'
+          });
+        }
         const preferredChannel = channelSelect?.value;
         const destination = destinations[preferredChannel];
         form.reset();
