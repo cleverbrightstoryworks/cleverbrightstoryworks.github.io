@@ -94,3 +94,17 @@
 .portfolio-context p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
 .portfolio-rights-note{font-size:.82rem}
 @media(max-width:760px){.portfolio-context{grid-template-columns:1fr;gap:9px}.portfolio-context>div{padding:13px 15px}}
+
+
+/* Editorial team profiles: one readable article per row */
+.team-grid{grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+.team-card{grid-template-columns:minmax(190px,260px) minmax(0,1fr);max-width:100%;align-items:start}
+.team-portrait{width:100%;max-height:340px;aspect-ratio:3/4}
+.team-copy{padding:30px 34px}
+.team-copy h3{font-size:clamp(2rem,3vw,2.5rem)}
+.team-copy p:not(.eyebrow){font-size:.94rem;line-height:1.8}
+@media(max-width:700px){
+  .team-card{grid-template-columns:minmax(0,1fr)}
+  .team-portrait{width:min(100%,320px);max-height:380px;margin-inline:auto}
+  .team-copy{padding:24px}
+}
