@@ -144,3 +144,9 @@
  .nav-more-links{position:static;min-width:0;padding:0 0 0 14px;background:transparent;border:0;box-shadow:none}
  .nav-more-links a{padding:9px 0}
 }
+
+@media(min-width:1051px){
+ .nav{flex-wrap:nowrap}
+ .nav-links{order:initial;width:auto;justify-content:flex-end}
+ .nav-cta{margin-left:0}
+}
