@@ -120,3 +120,27 @@
 .team-portrait img{object-position:center 20%}
 .team-copy{padding:24px clamp(18px,5vw,34px)}
 }
+
+/* Streamlined navigation: primary destinations first, secondary pages grouped */
+.nav-links{gap:13px;flex-wrap:nowrap;white-space:nowrap}
+.nav-more{position:relative;font-size:.77rem;font-weight:600}
+.nav-more summary{list-style:none;cursor:pointer;padding:8px 0;border-bottom:1px solid transparent}
+.nav-more summary::-webkit-details-marker{display:none}
+.nav-more summary:after{content:" ▾";font-size:.7em;color:#80683f}
+.nav-more summary:hover,.nav-more summary[aria-current=page]{border-bottom-color:var(--gold)}
+.nav-more-links{position:absolute;top:calc(100% + 8px);right:0;z-index:30;display:grid;min-width:165px;padding:8px 14px;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 30px #24232118;white-space:nowrap}
+.nav-more-links a{padding:9px 0;border-bottom:1px solid var(--line);font-size:.78rem}
+.nav-more-links a:last-child{border-bottom:0}
+.hero-actions{align-items:center}
+.hero-actions .text-link{margin-top:0}
+@media(max-width:1400px){
+ .nav-links{gap:10px;font-size:.72rem}
+ .nav-more{font-size:.72rem}
+}
+@media(max-width:700px){
+ .nav-links{white-space:normal}
+ .nav-more{width:100%;font-size:.82rem}
+ .nav-more summary{padding:10px 0;border-bottom:1px solid var(--line)}
+ .nav-more-links{position:static;min-width:0;padding:0 0 0 14px;background:transparent;border:0;box-shadow:none}
+ .nav-more-links a{padding:9px 0}
+}
