@@ -335,3 +335,11 @@ html[data-theme="dark"] .theme-toggle{border-color:#777064;color:#F5F0E8}
 
 html[data-theme] body,html[data-theme] .site-header,html[data-theme] .page-hero,html[data-theme] .section-paper,html[data-theme] .feature-card,html[data-theme] .cta-band,html[data-theme] .empty-state,html[data-theme] .contact-form,html[data-theme] .contact-form input,html[data-theme] .contact-form textarea,html[data-theme] .contact-form select{transition:background-color .28s ease,color .28s ease,border-color .28s ease}
 @media(prefers-reduced-motion:reduce){html[data-theme] body,html[data-theme] .site-header,html[data-theme] .page-hero,html[data-theme] .section-paper,html[data-theme] .feature-card,html[data-theme] .cta-band,html[data-theme] .empty-state,html[data-theme] .contact-form,html[data-theme] .contact-form input,html[data-theme] .contact-form textarea,html[data-theme] .contact-form select{transition:none}}
+
+/* Dark-mode foundation: ensure every page canvas follows the selected theme. */
+html[data-theme="dark"],html[data-theme="dark"] body{background:#242321!important;color:#F5F0E8}
+html[data-theme="dark"] main{background:transparent}
+html[data-theme="dark"] .page-hero,html[data-theme="dark"] .section-paper,html[data-theme="dark"] .section-light{background:#2B2926;color:#F5F0E8;border-color:#48443E}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#F5F0E8}
+html[data-theme="dark"] p,html[data-theme="dark"] li{color:inherit}
+html[data-theme="dark"] .lead,html[data-theme="dark"] .muted,html[data-theme="dark"] .section-intro{color:#C5BFB4}
