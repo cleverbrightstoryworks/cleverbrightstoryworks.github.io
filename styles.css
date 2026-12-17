@@ -332,3 +332,6 @@ html[data-theme="dark"] .footer-logo .site-logo-image{background:#F5F0E8}
 html[data-theme="dark"] .theme-toggle{border-color:#777064;color:#F5F0E8}
 @media(max-width:700px){.theme-toggle{margin-left:auto;padding:8px 10px;font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.theme-toggle{transition:none}}
+
+html[data-theme] body,html[data-theme] .site-header,html[data-theme] .page-hero,html[data-theme] .section-paper,html[data-theme] .feature-card,html[data-theme] .cta-band,html[data-theme] .empty-state,html[data-theme] .contact-form,html[data-theme] .contact-form input,html[data-theme] .contact-form textarea,html[data-theme] .contact-form select{transition:background-color .28s ease,color .28s ease,border-color .28s ease}
+@media(prefers-reduced-motion:reduce){html[data-theme] body,html[data-theme] .site-header,html[data-theme] .page-hero,html[data-theme] .section-paper,html[data-theme] .feature-card,html[data-theme] .cta-band,html[data-theme] .empty-state,html[data-theme] .contact-form,html[data-theme] .contact-form input,html[data-theme] .contact-form textarea,html[data-theme] .contact-form select{transition:none}}
