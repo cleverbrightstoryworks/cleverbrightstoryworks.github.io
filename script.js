@@ -22,12 +22,17 @@
     element.textContent = String(new Date().getFullYear());
   });
 
-  // Cinematic homepage reveals: upward glide, gentle scale and staggered timing.
+  // CleverBright Dynamic Motion Experience: staggered reveals + restrained scroll-linked parallax.
   const motionTargets = document.querySelectorAll(
     '.hero-copy > *, .hero-visual, .section-heading, .feature-card, ' +
-    '.split-section > *, .image-pair img'
+    '.split-section > *, .image-pair img, .portfolio-project-heading > *, ' +
+    '.portfolio-figure, .team-card, .pricing-card, .resource-guide'
+  );
+  const parallaxTargets = document.querySelectorAll(
+    '.hero-visual img, .portfolio-figure img, .image-pair img'
   );
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   if (motionTargets.length) {
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
       motionTargets.forEach(el => el.classList.add('is-visible'));
@@ -35,7 +40,7 @@
       motionTargets.forEach(el => {
         el.setAttribute('data-motion-reveal', '');
         const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
-        el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 85, 340)}ms`);
+        el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 75, 300)}ms`);
       });
       const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
@@ -44,9 +49,30 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.14, rootMargin: '0px 0px -45px 0px' });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       motionTargets.forEach(el => revealObserver.observe(el));
     }
+  }
+
+  // Parallax is intentionally shallow and limited to visual media for mobile performance.
+  if (!prefersReducedMotion && parallaxTargets.length) {
+    let parallaxFrame = 0;
+    const updateParallax = () => {
+      parallaxFrame = 0;
+      parallaxTargets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const progress = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        const offset = Math.max(-18, Math.min(18, progress * -24));
+        el.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
+      });
+    };
+    const requestParallaxUpdate = () => {
+      if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateParallax);
+    };
+    window.addEventListener('scroll', requestParallaxUpdate, { passive: true });
+    window.addEventListener('resize', requestParallaxUpdate, { passive: true });
+    updateParallax();
   }
 
   const form = document.querySelector('[data-contact-form]');
