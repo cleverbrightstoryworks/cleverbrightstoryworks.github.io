@@ -258,3 +258,37 @@
 @media(prefers-reduced-motion:reduce){
  .service-card-media img{transition:none}
 }
+
+
+/* Signature project journey — a distinct editorial process experience */
+.project-journey{position:relative;overflow:hidden;background:#242321;color:#f5f0e8;padding:clamp(64px,9vw,112px) 0}
+.project-journey:before{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(182,154,104,.15);border-radius:50%;right:-170px;top:-220px;pointer-events:none}
+.project-journey-inner{position:relative;z-index:1}
+.project-journey-heading{max-width:620px;margin-bottom:58px}
+.project-journey .eyebrow{color:#c5aa78}
+.project-journey-heading h2{font:600 clamp(2.5rem,5.5vw,4.5rem)/.98 var(--serif);letter-spacing:-.025em;max-width:600px;margin:14px 0 16px;color:#f5f0e8}
+.project-journey-heading>p:last-child{color:rgba(245,240,232,.68);font-size:1rem;margin:0}
+.project-journey-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.project-journey-steps:before{content:"";position:absolute;left:8%;right:8%;top:31px;height:1px;background:linear-gradient(90deg,transparent,#b69a68 8%,#b69a68 92%,transparent);opacity:.75}
+.project-journey-steps li{position:relative;min-width:0;padding:0 22px 8px 0}
+.journey-number{display:block;color:#c5aa78;font-size:.72rem;letter-spacing:.16em;font-weight:700;margin-bottom:22px}
+.journey-mark{display:grid;place-items:center;position:relative;z-index:1;width:62px;height:62px;border:1px solid rgba(182,154,104,.65);border-radius:50%;background:#242321;color:#d4b77e;font-size:1.55rem;margin-bottom:25px}
+.project-journey-steps h3{font:600 1.65rem/1.1 var(--serif);color:#f5f0e8;margin:0 0 10px}
+.project-journey-steps p{max-width:190px;color:rgba(245,240,232,.66);font-size:.82rem;line-height:1.65;margin:0}
+.project-journey-footer{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:54px;padding-top:24px;border-top:1px solid rgba(182,154,104,.3)}
+.project-journey-footer p{max-width:610px;color:rgba(245,240,232,.62);font-size:.76rem;line-height:1.6;margin:0}
+.journey-cta{display:inline-flex;align-items:center;gap:18px;color:#242321;background:#c5aa78;padding:14px 19px;font-size:.78rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .25s ease,transform .25s ease}
+.journey-cta:hover{background:#dfc99f;transform:translateY(-2px)}
+@media(max-width:760px){
+ .project-journey{padding:64px 0 70px}
+ .project-journey-heading{margin-bottom:38px}
+ .project-journey-steps{grid-template-columns:1fr;gap:0;margin-left:8px}
+ .project-journey-steps:before{left:27px;right:auto;top:26px;bottom:28px;width:1px;height:auto;background:linear-gradient(180deg,#b69a68,rgba(182,154,104,.15))}
+ .project-journey-steps li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;padding:0 0 27px}
+ .journey-number{grid-column:2;grid-row:1;margin:5px 0 5px}
+ .journey-mark{grid-column:1;grid-row:1 / span 3;width:56px;height:56px;margin:0}
+ .project-journey-steps h3{grid-column:2;grid-row:2;font-size:1.55rem;margin:0 0 5px}
+ .project-journey-steps p{grid-column:2;grid-row:3;max-width:360px}
+ .project-journey-footer{align-items:flex-start;flex-direction:column;margin-top:22px}
+}
+@media(prefers-reduced-motion:reduce){.journey-cta{transition:none}}
