@@ -1,5 +1,28 @@
 // CleverBright StoryWorks: shared navigation, footer year and enquiry form.
 (() => {
+  // Site-wide light/dark theme with a saved visitor preference.
+  const themeButton = document.querySelector('.theme-toggle');
+  const root = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const readSavedTheme = () => { try { return localStorage.getItem('cleverbright-theme'); } catch (_) { return null; } };
+  const savedTheme = readSavedTheme();
+  const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const applyTheme = theme => {
+    root.setAttribute('data-theme', theme);
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#242321' : '#F5F0E8');
+    if (themeButton) {
+      themeButton.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
+      themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+    }
+  };
+  applyTheme(initialTheme);
+  themeButton?.addEventListener('click', () => {
+    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    try { localStorage.setItem('cleverbright-theme', nextTheme); } catch (_) {}
+  });
+
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav-links');
 
