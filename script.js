@@ -30,7 +30,7 @@
       '.split-section > *, .image-pair img, .page-hero .narrow > *, ' +
       '.service-grid > *, .three-cards > *, .portfolio-project, ' +
       '.portfolio-project-heading > *, .portfolio-figure, .portfolio-context > *, ' +
-      '.portfolio-item > *'
+      '.portfolio-item > *, .project-journey [data-motion-reveal]'
     );
     const parallaxTargets = document.querySelectorAll(
       '.hero-visual img, .portfolio-figure img, .image-pair img'
