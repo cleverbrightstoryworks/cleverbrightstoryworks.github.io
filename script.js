@@ -23,8 +23,7 @@
   });
 
   // Dynamic motion is enabled only on the four pages selected for this experience.
-  const motionPage = /(?:^|\\/)(?:index|services|industries|portfolio)\\.html$/.test(window.location.pathname)
-    || window.location.pathname === "/";
+  const motionPage = ['/', '/index.html', '/services.html', '/industries.html', '/portfolio.html'].includes(window.location.pathname);
   if (motionPage) {
     const motionTargets = document.querySelectorAll(
       '.hero-copy > *, .hero-visual, .section-heading, .feature-card, ' +
