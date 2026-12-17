@@ -373,3 +373,26 @@ html[data-theme="dark"] .lead,html[data-theme="dark"] .muted,html[data-theme="da
   opacity:1!important;transform:none!important;transition:none!important;will-change:auto
  }
 }
+
+
+/* Header banners are the artwork itself; keep page text available to assistive technology. */
+.page-hero[data-header-light]{
+  min-height:clamp(140px,31.25vw,420px);
+  aspect-ratio:16/5;
+  padding:0;
+  text-align:left;
+}
+.page-hero[data-header-light]::after{display:none}
+.page-hero[data-header-light] .wrap.narrow{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  clip-path:inset(50%)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+.page-hero[data-header-light] .hero-actions{display:none!important}
