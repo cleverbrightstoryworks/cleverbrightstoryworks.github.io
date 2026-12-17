@@ -81,23 +81,37 @@ html[data-theme="dark"] .page-hero[data-header-light]::after{background:linear-g
 @media(max-width:850px){.pricing-cards{grid-template-columns:1fr}.maintenance-cards{grid-template-columns:1fr}.pricing-fit{min-height:0}.resource-guides{grid-template-columns:1fr}}
 
 
-/* Portfolio | editorial project presentation */
-.portfolio-list{gap:64px}
-.portfolio-project{padding:0 0 54px;border-bottom:1px solid var(--line)}
-.portfolio-project-heading{display:grid;grid-template-columns:1fr .85fr;gap:35px;align-items:end;margin-bottom:24px}
+/* Portfolio | full-frame editorial project galleries */
+.portfolio-list{gap:clamp(52px,7vw,82px)}
+.portfolio-project{padding:0 0 clamp(38px,5vw,58px);border-bottom:1px solid var(--line);min-width:0}
+.portfolio-project-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);gap:clamp(20px,4vw,42px);align-items:end;margin-bottom:25px}
 .portfolio-project-heading h2{font:600 clamp(2.2rem,4vw,3.2rem)/1.04 var(--serif);margin:0}
 .portfolio-project-heading>p{color:var(--muted);max-width:540px;margin:0 0 4px}
-.portfolio-feature{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch}
-.portfolio-supporting{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-width:0}
-.portfolio-figure{margin:0;background:var(--paper);border:1px solid var(--line);padding:12px;min-width:0}
-.portfolio-figure img{display:block;width:100%;height:100%;max-height:390px;object-fit:contain;background:#fff}
-.portfolio-figure-wide img{min-height:280px}
-.portfolio-figure figcaption{padding:12px 3px 2px;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.nature-gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
-.nature-gallery .portfolio-figure img{max-height:390px}
+.portfolio-feature{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:14px;align-items:stretch}
+.portfolio-supporting{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+.portfolio-figure{margin:0;padding:0;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.portfolio-figure img{display:block;width:100%;height:100%;min-height:0;flex:1 1 auto;max-height:none;object-fit:cover;object-position:center;background:var(--paper)}
+.portfolio-figure-wide img{aspect-ratio:16/9}
+.portfolio-supporting .portfolio-figure img{aspect-ratio:2/1}
+.portfolio-figure figcaption{flex:0 0 auto;padding:11px 14px 12px;color:var(--muted);font-size:.69rem;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;background:var(--paper);border-top:1px solid var(--line)}
+.nature-gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.nature-gallery .portfolio-figure img{aspect-ratio:16/9;max-height:none}
 @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;padding-top:60px;padding-bottom:60px}.hero-visual img{height:auto;aspect-ratio:16/9}}
-@media(max-width:760px){.portfolio-project-heading,.portfolio-feature{grid-template-columns:1fr}.portfolio-project-heading{gap:10px}.portfolio-supporting{grid-template-columns:1fr 1fr;grid-template-rows:auto}.portfolio-figure-wide img{min-height:0}.nature-gallery{grid-template-columns:1fr}.portfolio-figure img{max-height:340px}}
-@media(max-width:480px){.portfolio-supporting{grid-template-columns:1fr}.portfolio-project{padding-bottom:38px}}
+@media(max-width:760px){
+ .portfolio-project-heading{grid-template-columns:1fr;gap:10px}
+ .portfolio-feature{grid-template-columns:1fr}
+ .portfolio-supporting{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+ .portfolio-feature>.portfolio-figure-wide img{aspect-ratio:16/9}
+ .portfolio-supporting .portfolio-figure img{aspect-ratio:4/3}
+ .nature-gallery{grid-template-columns:1fr}
+ .nature-gallery .portfolio-figure img{aspect-ratio:16/9}
+}
+@media(max-width:480px){
+ .portfolio-supporting{grid-template-columns:1fr}
+ .portfolio-supporting .portfolio-figure img{aspect-ratio:16/9}
+ .portfolio-project{padding-bottom:38px}
+ .portfolio-list{gap:46px}
+}
 
 .portfolio-context{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .portfolio-context>div{padding:16px 17px;background:var(--paper);border:1px solid var(--line)}
