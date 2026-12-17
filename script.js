@@ -22,6 +22,33 @@
     element.textContent = String(new Date().getFullYear());
   });
 
+  // Cinematic homepage reveals: upward glide, gentle scale and staggered timing.
+  const motionTargets = document.querySelectorAll(
+    '.hero-copy > *, .hero-visual, .section-heading, .feature-card, ' +
+    '.split-section > *, .image-pair img'
+  );
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motionTargets.length) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      motionTargets.forEach(el => el.classList.add('is-visible'));
+    } else {
+      motionTargets.forEach(el => {
+        el.setAttribute('data-motion-reveal', '');
+        const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+        el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 85, 340)}ms`);
+      });
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -45px 0px' });
+      motionTargets.forEach(el => revealObserver.observe(el));
+    }
+  }
+
   const form = document.querySelector('[data-contact-form]');
   if (!form) return;
 
