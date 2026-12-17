@@ -50,15 +50,18 @@
     element.textContent = String(new Date().getFullYear());
   });
 
-  // Dynamic motion is enabled only on the four pages selected for this experience.
-  const motionPage = ['/', '/index.html', '/services.html', '/industries.html', '/portfolio.html'].includes(window.location.pathname);
+  // Level 3 motion is a site-wide experience across every content page.
+  const motionPage = true;
   if (motionPage) {
     const motionTargets = document.querySelectorAll(
       '.hero-copy > *, .hero-visual, .section-heading, .feature-card, ' +
       '.split-section > *, .image-pair img, .page-hero .narrow > *, ' +
       '.service-grid > *, .three-cards > *, .portfolio-project, ' +
       '.portfolio-project-heading > *, .portfolio-figure, .portfolio-context > *, ' +
-      '.portfolio-item > *, .project-journey [data-motion-reveal]'
+      '.portfolio-item > *, .project-journey [data-motion-reveal], ' +
+      '.prose > *, .policy-draft > *, .faq-list > *, .team-grid > *, ' +
+      '.pricing-cards > *, .maintenance-cards > *, .resource-guides > *, ' +
+      '.contact-layout > *, .resource-guide, .price-row, .team-card'
     );
     const parallaxTargets = document.querySelectorAll(
       '.hero-visual img, .portfolio-figure img, .image-pair img'
