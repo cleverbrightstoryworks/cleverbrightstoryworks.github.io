@@ -292,3 +292,43 @@
  .project-journey-footer{align-items:flex-start;flex-direction:column;margin-top:22px}
 }
 @media(prefers-reduced-motion:reduce){.journey-cta{transition:none}}
+
+
+/* CleverBright StoryWorks — accessible premium dark theme */
+html[data-theme="dark"]{
+ color-scheme:dark;
+ --ivory:#242321;--charcoal:#F5F0E8;--gold:#C5AA78;--white:#302F2C;
+ --beige:#625D54;--muted:#C5BFB4;--line:#48443E;--paper:#2B2926;
+}
+html[data-theme="dark"] body{background:var(--ivory);color:var(--charcoal)}
+html[data-theme="dark"] .site-header{background:rgba(36,35,33,.96);border-color:var(--line)}
+html[data-theme="dark"] .nav-links a,html[data-theme="dark"] .nav-more summary{color:var(--charcoal)}
+html[data-theme="dark"] .nav-cta,html[data-theme="dark"] .button{background:#C5AA78;color:#242321;border-color:#C5AA78}
+html[data-theme="dark"] .button-outline{background:transparent;color:var(--charcoal);border-color:var(--gold)}
+html[data-theme="dark"] .menu-toggle{color:var(--charcoal);border-color:var(--beige)}
+html[data-theme="dark"] .page-hero,html[data-theme="dark"] .section-paper{background:var(--paper);border-color:var(--line)}
+html[data-theme="dark"] .eyebrow{color:#D2B982}
+html[data-theme="dark"] .hero h1 em,html[data-theme="dark"] .page-hero h1 em{color:#D2B982}
+html[data-theme="dark"] .lead,html[data-theme="dark"] .hero-note,html[data-theme="dark"] .section-heading>p:last-child,html[data-theme="dark"] .split-section p,html[data-theme="dark"] .cta-band p,html[data-theme="dark"] .feature-card p,html[data-theme="dark"] .portfolio-item p,html[data-theme="dark"] .prose p,html[data-theme="dark"] .prose li,html[data-theme="dark"] .faq-list details p,html[data-theme="dark"] .policy-draft,html[data-theme="dark"] .form-note{color:var(--muted)}
+html[data-theme="dark"] .feature-card,html[data-theme="dark"] .cta-band,html[data-theme="dark"] .empty-state,html[data-theme="dark"] .contact-form{background:var(--paper);border-color:var(--line)}
+html[data-theme="dark"] .text-link,html[data-theme="dark"] .price-row span,html[data-theme="dark"] .card-number{color:#D2B982}
+html[data-theme="dark"] .price-table,html[data-theme="dark"] .price-row,html[data-theme="dark"] .faq-list details,html[data-theme="dark"] .portfolio-item{border-color:var(--line)}
+html[data-theme="dark"] .contact-form label{color:var(--charcoal)}
+html[data-theme="dark"] .contact-form input:not([type=checkbox]),html[data-theme="dark"] .contact-form textarea,html[data-theme="dark"] .contact-form select{background:#211F1D;color:#F5F0E8;border-color:#625D54}
+html[data-theme="dark"] .contact-form input::placeholder,html[data-theme="dark"] .contact-form textarea::placeholder{color:#B8B0A4}
+html[data-theme="dark"] .contact-aside,html[data-theme="dark"] .section-dark{background:#191816;color:#F5F0E8}
+html[data-theme="dark"] .site-footer{background:#151412}
+html[data-theme="dark"] .nav-more-links{background:#302F2C;border-color:var(--line);box-shadow:0 12px 30px #0006}
+html[data-theme="dark"] .nav-more-links a{color:var(--charcoal)}
+html[data-theme="dark"] .hero-visual,html[data-theme="dark"] .image-pair img,html[data-theme="dark"] .portfolio-item>img,html[data-theme="dark"] .portfolio-gallery{background:#302F2C}
+html[data-theme="dark"] .service-visual-card{background:var(--paper);border-color:var(--line);border-top-color:var(--service-accent)}
+html[data-theme="dark"] .service-card-media{background:#211F1D}
+html[data-theme="dark"] .project-journey{background:#191816}
+html[data-theme="dark"] .project-journey .journey-mark{background:#191816}
+html[data-theme="dark"] .footer-logo .site-logo-image{background:#F5F0E8}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid var(--beige);background:transparent;color:var(--charcoal);font:600 .76rem/1 var(--sans);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.theme-toggle:hover{border-color:var(--gold);background:var(--paper)}
+.theme-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+html[data-theme="dark"] .theme-toggle{border-color:#777064;color:#F5F0E8}
+@media(max-width:700px){.theme-toggle{margin-left:auto;padding:8px 10px;font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.theme-toggle{transition:none}}
