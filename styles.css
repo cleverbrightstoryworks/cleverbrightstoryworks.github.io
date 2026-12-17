@@ -343,3 +343,22 @@ html[data-theme="dark"] .page-hero,html[data-theme="dark"] .section-paper,html[d
 html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#F5F0E8}
 html[data-theme="dark"] p,html[data-theme="dark"] li{color:inherit}
 html[data-theme="dark"] .lead,html[data-theme="dark"] .muted,html[data-theme="dark"] .section-intro{color:#C5BFB4}
+
+
+/* Service panel artwork joins the card's cinematic entrance */
+.service-visual-card .service-card-media{overflow:hidden}
+.service-visual-card .service-card-media img{
+  opacity:.82;
+  transform:translate3d(0,28px,0) scale(1.045);
+  transition:transform 1050ms cubic-bezier(.2,.7,.2,1),opacity 850ms ease;
+  will-change:transform,opacity;
+}
+.service-visual-card[data-motion-reveal].is-visible .service-card-media img{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+}
+@media(prefers-reduced-motion:reduce){
+ .service-visual-card .service-card-media img{
+  opacity:1!important;transform:none!important;transition:none!important;will-change:auto
+ }
+}
