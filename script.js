@@ -22,57 +22,69 @@
     element.textContent = String(new Date().getFullYear());
   });
 
-  // CleverBright Dynamic Motion Experience: staggered reveals + restrained scroll-linked parallax.
-  const motionTargets = document.querySelectorAll(
-    '.hero-copy > *, .hero-visual, .section-heading, .feature-card, ' +
-    '.split-section > *, .image-pair img, .portfolio-project-heading > *, ' +
-    '.portfolio-figure, .team-card, .pricing-card, .resource-guide'
-  );
-  const parallaxTargets = document.querySelectorAll(
-    '.hero-visual img, .portfolio-figure img, .image-pair img'
-  );
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Dynamic motion is enabled only on the four pages selected for this experience.
+  const motionPage = /(?:^|\\/)(?:index|services|industries|portfolio)\\.html$/.test(window.location.pathname)
+    || window.location.pathname === "/";
+  if (motionPage) {
+    const motionTargets = document.querySelectorAll(
+      '.hero-copy > *, .hero-visual, .section-heading, .feature-card, ' +
+      '.split-section > *, .image-pair img, .page-hero .narrow > *, ' +
+      '.service-grid > *, .three-cards > *, .portfolio-project, ' +
+      '.portfolio-project-heading > *, .portfolio-figure, .portfolio-context > *, ' +
+      '.portfolio-item > *'
+    );
+    const parallaxTargets = document.querySelectorAll(
+      '.hero-visual img, .portfolio-figure img, .image-pair img'
+    );
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (motionTargets.length) {
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      motionTargets.forEach(el => el.classList.add('is-visible'));
-    } else {
-      motionTargets.forEach(el => {
-        el.setAttribute('data-motion-reveal', '');
-        const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
-        el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 75, 300)}ms`);
-      });
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+    if (motionTargets.length) {
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        motionTargets.forEach(el => el.classList.add('is-visible'));
+      } else {
+        motionTargets.forEach(el => {
+          el.setAttribute('data-motion-reveal', '');
+          const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+          el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 65, 260)}ms`);
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      motionTargets.forEach(el => revealObserver.observe(el));
+        // Keep observing: elements replay their entrance whenever they re-enter view.
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const el = entry.target;
+            if (entry.isIntersecting) {
+              const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+              el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 65, 260)}ms`);
+              el.classList.add('is-visible');
+            } else {
+              el.style.setProperty('--motion-delay', '0ms');
+              el.classList.remove('is-visible');
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        motionTargets.forEach(el => revealObserver.observe(el));
+      }
     }
-  }
 
-  // Parallax is intentionally shallow and limited to visual media for mobile performance.
-  if (!prefersReducedMotion && parallaxTargets.length) {
-    let parallaxFrame = 0;
-    const updateParallax = () => {
-      parallaxFrame = 0;
-      parallaxTargets.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-        const progress = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        const offset = Math.max(-18, Math.min(18, progress * -24));
-        el.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
-      });
-    };
-    const requestParallaxUpdate = () => {
-      if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateParallax);
-    };
-    window.addEventListener('scroll', requestParallaxUpdate, { passive: true });
-    window.addEventListener('resize', requestParallaxUpdate, { passive: true });
-    updateParallax();
+    // Shallow parallax on selected images, driven by scroll and animation frames.
+    if (!prefersReducedMotion && parallaxTargets.length) {
+      let parallaxFrame = 0;
+      const updateParallax = () => {
+        parallaxFrame = 0;
+        parallaxTargets.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          const progress = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          const offset = Math.max(-18, Math.min(18, progress * -24));
+          el.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
+        });
+      };
+      const requestParallaxUpdate = () => {
+        if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateParallax);
+      };
+      window.addEventListener('scroll', requestParallaxUpdate, { passive: true });
+      window.addEventListener('resize', requestParallaxUpdate, { passive: true });
+      updateParallax();
+    }
   }
 
   const form = document.querySelector('[data-contact-form]');
