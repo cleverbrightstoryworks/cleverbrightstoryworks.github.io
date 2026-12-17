@@ -396,3 +396,20 @@ html[data-theme="dark"] .lead,html[data-theme="dark"] .muted,html[data-theme="da
   border:0!important;
 }
 .page-hero[data-header-light] .hero-actions{display:none!important}
+
+
+/* Industries sector grid */
+.sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sector-card{display:flex;flex-direction:column;align-items:flex-start;min-height:270px;border-top:3px solid var(--sector-accent,var(--gold));}
+.sector-card .card-number{color:var(--sector-accent,var(--gold));}
+.sector-card h2{margin:18px 0 12px}
+.sector-card p{flex:1}
+.sector-card:nth-child(1){--sector-accent:#b88d60}
+.sector-card:nth-child(2){--sector-accent:#7399c5}
+.sector-card:nth-child(3){--sector-accent:#8b9d75}
+.sector-card:nth-child(4){--sector-accent:#c18b9d}
+.sector-card:nth-child(5){--sector-accent:#6d9e9b}
+.sector-card:nth-child(6){--sector-accent:#a18ac2}
+.sector-card:nth-child(7){--sector-accent:#c09b55}
+@media(max-width:900px){.sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.sector-grid{grid-template-columns:1fr}.sector-card{min-height:0}}
