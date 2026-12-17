@@ -177,3 +177,58 @@
     transition: none !important;
   }
 }
+
+
+/* CleverBright Dynamic Motion Experience — Level 3 */
+[data-motion-reveal] {
+  transform: translate3d(0, 52px, 0) scale(.972);
+  transition-duration: 820ms, 1050ms;
+}
+[data-motion-reveal].is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.hero-visual[data-motion-reveal] {
+  transform: translate3d(0, 64px, 0) scale(.955);
+}
+.hero-visual[data-motion-reveal].is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.hero-visual img,
+.portfolio-figure img,
+.image-pair img {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.035);
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1);
+}
+.hero-visual[data-motion-reveal].is-visible img {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .feature-card,
+  .pricing-card,
+  .resource-guide,
+  .portfolio-figure {
+    transition: transform 420ms cubic-bezier(.2,.7,.2,1), box-shadow 420ms ease;
+  }
+  .feature-card:hover,
+  .pricing-card:hover,
+  .resource-guide:hover,
+  .portfolio-figure:hover {
+    transform: translate3d(0,-6px,0);
+    box-shadow: 0 18px 42px rgba(36,35,33,.10);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-motion-reveal],
+  [data-motion-reveal].is-visible,
+  .hero-visual img,
+  .portfolio-figure img,
+  .image-pair img,
+  .feature-card,
+  .pricing-card,
+  .resource-guide,
+  .portfolio-figure {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
