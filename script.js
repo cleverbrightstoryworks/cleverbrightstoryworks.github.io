@@ -193,10 +193,30 @@
       initialCountry: 'ng',
       preferredCountries: ['ng', 'gb', 'us'],
       separateDialCode: true,
-      nationalMode: false,
+      nationalMode: true,
       strictMode: true,
-      loadUtils: () => import('https://cdn.jsdelivr.net/npm/intl-tel-input@latest/dist/js/utils.js')
+      loadUtils: () => import('https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/js/utils.js')
     });
+  }
+  if (phoneInput) {
+    // The dialling code is displayed separately. Remove a domestic trunk
+    // prefix (leading zero) so users enter only the national significant number.
+    phoneInput.addEventListener('input', () => {
+      if (phoneInput.value.startsWith('0')) {
+        phoneInput.value = phoneInput.value.replace(/^0+/, '');
+      }
+      if (phoneError) {
+        phoneError.hidden = true;
+        phoneError.textContent = '';
+      }
+    });
+    phoneIti?.promise?.then(() => {
+      phoneInput.addEventListener('countrychange', () => {
+        if (phoneInput.value.startsWith('0')) {
+          phoneInput.value = phoneInput.value.replace(/^0+/, '');
+        }
+      });
+    }).catch(() => {});
   }
   const destinations = {
     WhatsApp: 'https://wa.me/2348143862263',
