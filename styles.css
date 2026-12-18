@@ -612,3 +612,15 @@ html[data-theme="dark"] .nav-more-links a{color:#F5F0E8}
 html[data-theme="dark"] .service-visual-card{background:var(--paper);border-color:var(--line);border-top-color:var(--service-accent)}
 html[data-theme="dark"] .service-cta{color:var(--charcoal)}
 @media(max-width:700px){.service-card-actions{padding:14px 16px 17px;gap:10px 18px}}
+
+
+/* Industries artwork cards: image carries the message; actions stay concise. */
+.sector-card-actions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;
+  padding:13px 2px 2px;
+}
+.sector-card-actions .text-link{margin:0}
+.sector-card-actions .service-cta{margin:0}
+@media(max-width:700px){
+  .sector-card-actions{padding:12px 2px 0;gap:9px 18px}
+}
