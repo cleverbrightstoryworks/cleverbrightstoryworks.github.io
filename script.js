@@ -105,21 +105,22 @@
           const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
           el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 65, 260)}ms`);
         });
-        // Keep observing: elements replay their entrance whenever they re-enter view.
+        // Reveal once, gently. Do not reset elements when the user scrolls away;
+        // repeated resets made the motion feel abrupt and caused visible popping.
         const revealObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
             const el = entry.target;
-            if (entry.isIntersecting) {
-              const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
-              el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 65, 260)}ms`);
-              el.classList.add('is-visible');
-            } else {
-              el.style.setProperty('--motion-delay', '0ms');
-              el.classList.remove('is-visible');
-            }
+            el.classList.add('is-visible');
+            revealObserver.unobserve(el);
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-        motionTargets.forEach(el => revealObserver.observe(el));
+        }, { threshold: 0.06, rootMargin: '0px 0px -8% 0px' });
+        motionTargets.forEach(el => {
+          const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+          el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 110, 440)}ms`);
+          el.setAttribute('data-motion-reveal', '');
+          revealObserver.observe(el);
+        });
       }
     }
 
