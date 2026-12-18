@@ -29,10 +29,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "CleverBright StoryWorks",
-    "url": "https://cleverbrightstoryworks.github.io/",
-    "description": "A creative and digital services studio supporting authors, entrepreneurs, schools, businesses, professionals and organisations."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://cleverbrightstoryworks.github.io/#organization",
+        "name": "CleverBright StoryWorks",
+        "url": "https://cleverbrightstoryworks.github.io/",
+        "email": "okpoclever6@gmail.com",
+        "description": "A creative and digital services studio supporting authors, entrepreneurs, schools, businesses, professionals and organisations.",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "business enquiries",
+          "email": "okpoclever6@gmail.com"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://cleverbrightstoryworks.github.io/#website",
+        "url": "https://cleverbrightstoryworks.github.io/",
+        "name": "CleverBright StoryWorks",
+        "publisher": {
+          "@id": "https://cleverbrightstoryworks.github.io/#organization"
+        },
+        "inLanguage": "en"
+      }
+    ]
   }
   </script>
 <meta property="og:image" content="https://cleverbrightstoryworks.github.io/hero-workspace.webp">
