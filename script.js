@@ -185,6 +185,19 @@
     WhatsApp: form.querySelector('[name="whatsapp_number"]'),
     X: form.querySelector('[name="x_handle"]')
   };
+  const phoneInput = channelFields.WhatsApp;
+  const phoneError = form.querySelector('#phone-error');
+  let phoneIti = null;
+  if (phoneInput && window.intlTelInput) {
+    phoneIti = window.intlTelInput(phoneInput, {
+      initialCountry: 'ng',
+      preferredCountries: ['ng', 'gb', 'us'],
+      separateDialCode: true,
+      nationalMode: false,
+      strictMode: true,
+      loadUtils: () => import('https://cdn.jsdelivr.net/npm/intl-tel-input@latest/dist/js/utils.js')
+    });
+  }
   const destinations = {
     WhatsApp: 'https://wa.me/2348143862263',
     Instagram: 'https://www.instagram.com/cleverokpo?fqnt=bjU4eXR4dGdyaGhi',
@@ -201,7 +214,13 @@
       const input = section.querySelector('input');
       if (input) {
         input.required = visible;
-        if (!visible) input.value = '';
+        if (!visible) {
+          input.value = '';
+          if (phoneError) {
+            phoneError.hidden = true;
+            phoneError.textContent = '';
+          }
+        }
       }
     });
   };
@@ -221,28 +240,72 @@
     }
 
     const preferredChannel = channelSelect?.value;
+
+    // Validate the WhatsApp number against the selected country's numbering plan.
+    if (preferredChannel === 'WhatsApp') {
+      if (!phoneIti) {
+        if (phoneError) {
+          phoneError.hidden = false;
+          phoneError.textContent = 'The international phone checker is unavailable. Please refresh and try again.';
+        }
+        phoneInput?.focus();
+        return;
+      }
+      try {
+        await phoneIti.promise;
+      } catch (_) {
+        if (phoneError) {
+          phoneError.hidden = false;
+          phoneError.textContent = 'Country phone rules could not load. Check your connection and try again.';
+        }
+        phoneInput.focus();
+        return;
+      }
+      if (!phoneIti.isValidNumber()) {
+        const errorCode = phoneIti.getValidationError();
+        const errorText = errorCode === 'TOO_SHORT'
+          ? 'This number is too short for the selected country.'
+          : errorCode === 'TOO_LONG'
+            ? 'This number is too long for the selected country.'
+            : 'Enter a valid phone number for the selected country.';
+        if (phoneError) {
+          phoneError.hidden = false;
+          phoneError.textContent = errorText;
+        }
+        phoneInput.focus();
+        return;
+      }
+      if (phoneError) {
+        phoneError.hidden = true;
+        phoneError.textContent = '';
+      }
+      phoneInput.value = phoneIti.getNumber();
+    }
+
     // Open a blank tab during the user gesture so mobile/desktop popup blockers
     // do not prevent the WhatsApp hand-off after the email service responds.
     const whatsappWindow = preferredChannel === 'WhatsApp' ? window.open('about:blank', '_blank') : null;
     const formValues = new FormData(form);
-    const whatsappLabels = {
-      name: 'Name',
-      email: 'Email',
-      whatsapp_number: 'Their WhatsApp',
-      country: 'Country',
-      client_type: 'Enquiring as',
-      service: 'Service of interest',
-      budget: 'Approximate budget',
-      message: 'Project details',
-      privacy_consent: 'Privacy consent'
-    };
-    const whatsappMessage = Array.from(formValues.entries())
-      .filter(([key, value]) => whatsappLabels[key] && String(value).trim())
-      .map(([key, value]) => whatsappLabels[key] + ': ' + String(value).trim())
-      .join('\\n\\n');
-    const whatsappUrl = destinations.WhatsApp + '?text=' + encodeURIComponent(
-      'Hello CleverBright StoryWorks, I have submitted an enquiry through your website.\\n\\n' + whatsappMessage
-    );
+    const fieldValue = name => String(formValues.get(name) || '').trim();
+    const enquiryLines = [
+      'CLIENT ENQUIRY',
+      '• Name: ' + fieldValue('name'),
+      '• Email: ' + fieldValue('email'),
+      '• WhatsApp: ' + fieldValue('whatsapp_number'),
+      '• Country: ' + fieldValue('country'),
+      '• Enquiring as: ' + fieldValue('client_type'),
+      '• Service: ' + fieldValue('service'),
+      '• Approximate budget: ' + fieldValue('budget'),
+      '',
+      'PROJECT DETAILS',
+      fieldValue('message')
+    ].filter(line => !line.endsWith(': '));
+    const whatsappMessage = [
+      'Hello CleverBright StoryWorks, a new enquiry has been submitted through the website.',
+      '',
+      ...enquiryLines
+    ].join('\\n');
+    const whatsappUrl = destinations.WhatsApp + '?text=' + encodeURIComponent(whatsappMessage);
 
     submitButton.disabled = true;
     submitButton.textContent = 'Sending…';
