@@ -521,3 +521,37 @@ html[data-theme="dark"] .nav-more-links a{color:#F5F0E8}
  .menu-toggle{min-width:66px;padding:7px 8px}
  .theme-toggle{margin-left:0;padding:6px 8px;font-size:.7rem}
 }
+
+
+/* Industries artwork: preserve each complete composition and give the page a deliberate responsive grid. */
+.sector-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+  gap:clamp(16px,2.4vw,30px);
+  width:100%;
+}
+.sector-card{min-width:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+.sector-card-image-link{
+  display:block;width:100%;height:auto;overflow:hidden;line-height:0;
+  background:var(--paper);border:1px solid var(--line);
+}
+.sector-card-image{
+  display:block;width:100%;max-width:100%;height:auto;aspect-ratio:auto;
+  object-fit:contain;object-position:center;background:var(--paper);
+  transform:none;transition:transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.sector-card-image-link:hover .sector-card-image{transform:scale(1.012)}
+.sector-card-image-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:900px){
+  .sector-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media(max-width:700px){
+  .sector-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .sector-card-image-link{max-width:100%}
+  .sector-card-image{width:100%;height:auto;object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){
+  .sector-card-image{transition:none}
+  .sector-card-image-link:hover .sector-card-image{transform:none}
+}
