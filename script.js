@@ -32,17 +32,45 @@
   const nav = document.querySelector('.nav-links');
 
   if (toggle && nav) {
-    const closeMenu = () => {
+    const navId = nav.id || 'primary-navigation';
+    nav.id = navId;
+    toggle.setAttribute('aria-controls', navId);
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+    toggle.setAttribute('type', 'button');
+
+    const closeMenu = (restoreFocus = false) => {
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      toggle.textContent = 'Menu';
+      if (restoreFocus) toggle.focus();
     };
+    const openMenu = () => {
+      nav.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation menu');
+      toggle.textContent = 'Close';
+    };
+
+    toggle.setAttribute('aria-expanded', 'false');
     toggle.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(isOpen));
+      if (toggle.getAttribute('aria-expanded') === 'true') closeMenu();
+      else openMenu();
     });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+    document.addEventListener('click', event => {
+      if (toggle.getAttribute('aria-expanded') === 'true' &&
+          !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeMenu();
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu(true);
+        const expandedMore = nav.querySelector('.nav-more[open]');
+        if (expandedMore) expandedMore.open = false;
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1100) closeMenu();
     });
   }
 
