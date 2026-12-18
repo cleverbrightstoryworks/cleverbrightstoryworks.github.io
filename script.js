@@ -191,6 +191,30 @@
       return;
     }
 
+    const preferredChannel = channelSelect?.value;
+    // Open a blank tab during the user gesture so mobile/desktop popup blockers
+    // do not prevent the WhatsApp hand-off after the email service responds.
+    const whatsappWindow = preferredChannel === 'WhatsApp' ? window.open('about:blank', '_blank') : null;
+    const formValues = new FormData(form);
+    const whatsappLabels = {
+      name: 'Name',
+      email: 'Email',
+      whatsapp_number: 'Their WhatsApp',
+      country: 'Country',
+      client_type: 'Enquiring as',
+      service: 'Service of interest',
+      budget: 'Approximate budget',
+      message: 'Project details',
+      privacy_consent: 'Privacy consent'
+    };
+    const whatsappMessage = Array.from(formValues.entries())
+      .filter(([key, value]) => whatsappLabels[key] && String(value).trim())
+      .map(([key, value]) => whatsappLabels[key] + ': ' + String(value).trim())
+      .join('\\n\\n');
+    const whatsappUrl = destinations.WhatsApp + '?text=' + encodeURIComponent(
+      'Hello CleverBright StoryWorks, I have submitted an enquiry through your website.\\n\\n' + whatsappMessage
+    );
+
     submitButton.disabled = true;
     submitButton.textContent = 'Sending…';
     status.textContent = 'Sending your enquiry…';
@@ -211,14 +235,22 @@
             method: 'website_contact_form'
           });
         }
-        const preferredChannel = channelSelect?.value;
         const destination = destinations[preferredChannel];
+        if (preferredChannel === 'WhatsApp') {
+          if (whatsappWindow) {
+            whatsappWindow.location.href = whatsappUrl;
+          } else {
+            window.location.href = whatsappUrl;
+          }
+        }
         form.reset();
         updateChannelFields();
         status.textContent = 'Thank you. Your enquiry has been received at our studio email. ';
         status.className = 'form-status success';
         if (preferredChannel === 'Email') {
           status.append('We will reply using the email address you provided.');
+        } else if (preferredChannel === 'WhatsApp') {
+          status.append('Your WhatsApp chat is opening with the enquiry details prepared. Please review the message and press Send in WhatsApp.');
         } else if (destination) {
           status.append('Continue the conversation with us on ');
           const followUp = document.createElement('a');
@@ -231,10 +263,12 @@
           status.append('.');
         }
       } else {
+        if (whatsappWindow) whatsappWindow.close();
         status.textContent = result.message || 'Your enquiry could not be sent. Please try again.';
         status.className = 'form-status error';
       }
     } catch (error) {
+      if (whatsappWindow) whatsappWindow.close();
       status.textContent = 'We could not connect to the form service. Please check your connection and try again.';
       status.className = 'form-status error';
     } finally {
