@@ -128,7 +128,7 @@
         const selected = button.dataset.portfolioFilter;
         let visibleCount = 0;
         portfolioProjects.forEach(project => {
-          const categories = (project.dataset.category || '').split(/\\s+/);
+          const categories = (project.dataset.category || '').split(/\s+/);
           const visible = selected === 'all' || categories.includes(selected);
           project.hidden = !visible;
           if (visible) visibleCount += 1;
