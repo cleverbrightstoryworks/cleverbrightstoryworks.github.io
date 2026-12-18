@@ -507,3 +507,11 @@ html[data-theme="dark"] .portfolio-case-study summary,html[data-theme="dark"] .p
  .theme-toggle{font-size:.78rem;padding:7px 9px}
 }
 @media(prefers-reduced-motion:reduce){.nav-more>summary::after{transition:none}}
+
+/* Keep the More menu legible in both colour themes. */
+html[data-theme="dark"] .nav-more-links{background:#302F2C;border-color:#625D54}
+html[data-theme="dark"] .nav-more-links a{color:#F5F0E8}
+@media(max-width:1100px){
+ html[data-theme="dark"] .nav-more-links{background:transparent;border:0;box-shadow:none}
+ html[data-theme="dark"] .nav-more-links a{color:#F5F0E8}
+}
