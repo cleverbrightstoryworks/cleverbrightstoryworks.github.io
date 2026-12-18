@@ -100,27 +100,21 @@
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         motionTargets.forEach(el => el.classList.add('is-visible'));
       } else {
-        motionTargets.forEach(el => {
-          el.setAttribute('data-motion-reveal', '');
+        const motionDirections = ['up', 'right', 'down', 'left'];
+        motionTargets.forEach((el, index) => {
           const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
-          el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 65, 260)}ms`);
+          el.setAttribute('data-motion-reveal', '');
+          el.setAttribute('data-motion-direction', motionDirections[index % motionDirections.length]);
+          el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 90, 360)}ms`);
         });
-        // Reveal once, gently. Do not reset elements when the user scrolls away;
-        // repeated resets made the motion feel abrupt and caused visible popping.
+        // Reversible scroll motion: elements settle into place while visible,
+        // then return to their starting direction when they leave the viewport.
         const revealObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            el.classList.add('is-visible');
-            revealObserver.unobserve(el);
+            entry.target.classList.toggle('is-visible', entry.isIntersecting);
           });
-        }, { threshold: 0.06, rootMargin: '0px 0px -8% 0px' });
-        motionTargets.forEach(el => {
-          const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
-          el.style.setProperty('--motion-delay', `${Math.min(siblingIndex * 110, 440)}ms`);
-          el.setAttribute('data-motion-reveal', '');
-          revealObserver.observe(el);
-        });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        motionTargets.forEach(el => revealObserver.observe(el));
       }
     }
 
