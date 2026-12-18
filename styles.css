@@ -515,3 +515,9 @@ html[data-theme="dark"] .nav-more-links a{color:#F5F0E8}
  html[data-theme="dark"] .nav-more-links{background:transparent;border:0;box-shadow:none}
  html[data-theme="dark"] .nav-more-links a{color:#F5F0E8}
 }
+
+@media(max-width:380px){
+ .site-logo-image{width:min(155px,42vw)}
+ .menu-toggle{min-width:66px;padding:7px 8px}
+ .theme-toggle{margin-left:0;padding:6px 8px;font-size:.7rem}
+}
