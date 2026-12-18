@@ -646,3 +646,28 @@ html[data-theme="dark"] .service-cta{color:var(--charcoal)}
     opacity:1!important;transform:none!important;transition:none!important;will-change:auto;
   }
 }
+
+
+/* Native scroll-linked cinematic motion, with the reversible observer fallback above. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry 0% cover 35%)) {
+    [data-motion-reveal] {
+      opacity: 1;
+      animation-name: cb-scroll-glide;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 35%;
+      transition: none;
+    }
+    [data-motion-reveal][data-motion-direction="up"] { --cb-motion-x: 0px; --cb-motion-y: 54px; }
+    [data-motion-reveal][data-motion-direction="down"] { --cb-motion-x: 0px; --cb-motion-y: -54px; }
+    [data-motion-reveal][data-motion-direction="left"] { --cb-motion-x: 54px; --cb-motion-y: 0px; }
+    [data-motion-reveal][data-motion-direction="right"] { --cb-motion-x: -54px; --cb-motion-y: 0px; }
+    @keyframes cb-scroll-glide {
+      from { transform: translate3d(var(--cb-motion-x,0px),var(--cb-motion-y,48px),0) scale(.985); opacity:.78; }
+      to { transform: translate3d(0,0,0) scale(1); opacity:1; }
+    }
+  }
+}
