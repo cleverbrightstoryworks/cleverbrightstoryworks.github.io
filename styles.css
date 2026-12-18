@@ -460,3 +460,14 @@ html[data-theme="dark"] .portfolio-filter.is-active{background:#C5AA78;border-co
 html[data-theme="dark"] .portfolio-case-study,html[data-theme="dark"] .portfolio-empty{background:var(--paper);border-color:var(--line)}
 html[data-theme="dark"] .portfolio-case-study summary,html[data-theme="dark"] .portfolio-empty h2{color:var(--charcoal)}
 @media(max-width:600px){.portfolio-explorer{padding:35px 0 4px}.portfolio-filters{gap:7px}.portfolio-filter{padding:8px 11px;font-size:.74rem}.case-study-content{grid-template-columns:1fr;gap:10px}.case-study-disclaimer{grid-column:auto}}
+
+
+/* Industries: let each designed artwork replace the former text panel. */
+.sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.sector-card{display:block;min-width:0;padding:0;overflow:hidden;background:transparent;border:0;box-shadow:none}
+.sector-card-image-link{display:block;width:100%;overflow:hidden;background:var(--paper);line-height:0}
+.sector-card-image{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;background:var(--paper);transition:transform 700ms cubic-bezier(.2,.7,.2,1)}
+.sector-card-image-link:hover .sector-card-image{transform:scale(1.02)}
+.sector-card-image-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:900px){.sector-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:700px){.sector-grid{grid-template-columns:1fr;gap:18px}}
