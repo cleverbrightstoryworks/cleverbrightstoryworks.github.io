@@ -304,7 +304,7 @@
       'Hello CleverBright StoryWorks, a new enquiry has been submitted through the website.',
       '',
       ...enquiryLines
-    ].join('\\n');
+    ].join('\n');
     const whatsappUrl = destinations.WhatsApp + '?text=' + encodeURIComponent(whatsappMessage);
 
     submitButton.disabled = true;
