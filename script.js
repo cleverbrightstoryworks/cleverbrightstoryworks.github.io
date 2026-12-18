@@ -117,6 +117,35 @@
     }
   }
 
+  // Portfolio discipline filters: hide non-matching projects and announce the result.
+  const portfolioFilters = document.querySelectorAll('[data-portfolio-filter]');
+  const portfolioProjects = document.querySelectorAll('[data-portfolio-project]');
+  const portfolioStatus = document.querySelector('[data-portfolio-status]');
+  const portfolioEmpty = document.querySelector('[data-portfolio-empty]');
+  if (portfolioFilters.length && portfolioProjects.length) {
+    portfolioFilters.forEach(button => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.portfolioFilter;
+        let visibleCount = 0;
+        portfolioProjects.forEach(project => {
+          const categories = (project.dataset.category || '').split(/\\s+/);
+          const visible = selected === 'all' || categories.includes(selected);
+          project.hidden = !visible;
+          if (visible) visibleCount += 1;
+        });
+        portfolioFilters.forEach(filter => {
+          const active = filter === button;
+          filter.classList.toggle('is-active', active);
+          filter.setAttribute('aria-pressed', String(active));
+        });
+        if (portfolioStatus) {
+          const label = button.textContent.trim();
+          portfolioStatus.textContent = selected === 'all' ? 'Showing all available work.' : (visibleCount ? 'Showing ' + visibleCount + ' ' + (visibleCount === 1 ? 'project' : 'projects') + ' in ' + label + '.' : 'No published samples in ' + label + ' yet.');
+        }
+        if (portfolioEmpty) portfolioEmpty.hidden = visibleCount > 0;
+      });
+    });
+  }
   const form = document.querySelector('[data-contact-form]');
   if (!form) return;
 
