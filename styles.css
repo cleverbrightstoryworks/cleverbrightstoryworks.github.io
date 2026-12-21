@@ -822,3 +822,41 @@ img,video,iframe,svg{max-inline-size:100%}
 .home-service-card,.live-demo-home-grid article{transform-style:preserve-3d;will-change:transform}
 .home-service-card:focus-within,.live-demo-home-grid article:focus-within{outline:2px solid var(--gold,#c5a46d);outline-offset:4px}
 @media(max-width:600px){.home-service-art img,.live-demo-home-image img{aspect-ratio:16/9}}
+
+/* Portfolio illustration collection — editorial, image-led project presentation */
+.portfolio-illustration-showcase{display:grid;gap:24px;padding:clamp(28px,5vw,62px);background:var(--ivory);border:1px solid var(--line)}
+.illustration-showcase-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.78fr);gap:28px;align-items:end}
+.illustration-showcase-heading h2{font:600 clamp(2.15rem,4vw,3.5rem)/1.02 var(--serif);max-width:720px;margin:0}
+.illustration-showcase-heading>p{max-width:560px;color:var(--muted);margin:0 0 4px}
+.illustration-portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.illustration-portfolio-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 34px rgba(30,26,20,.055);transition:transform .3s ease,box-shadow .3s ease}
+.illustration-portfolio-card:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(30,26,20,.11)}
+.illustration-card-topline{display:flex;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line);font-size:.61rem;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+.illustration-book-layout{display:grid;grid-template-columns:minmax(160px,.72fr) minmax(0,1.28fr);gap:22px;padding:22px;align-items:start}
+.illustration-book-cover{margin:0;min-width:0}
+.illustration-book-cover img{display:block;width:100%;max-height:470px;object-fit:contain;background:#e9e2d4}
+.illustration-book-cover figcaption{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:9px}
+.illustration-book-copy h3,.illustration-card-copy h3{font:600 clamp(1.65rem,2.6vw,2.25rem)/1.05 var(--serif);margin:4px 0 10px}
+.illustration-book-copy>p:not(.eyebrow),.illustration-card-copy p{font-size:.84rem;color:var(--muted);margin:0}
+.illustration-book-spreads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.illustration-book-spreads figure{margin:0;min-width:0}
+.illustration-book-spreads img{display:block;width:100%;aspect-ratio:1.3/1;object-fit:cover;background:#e9e2d4}
+.illustration-book-spreads figcaption{padding-top:7px;font-size:.57rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.illustration-artwork-frame{position:relative;margin:0;overflow:hidden;background:#e9e2d4}
+.illustration-artwork-frame img{display:block;width:100%;height:clamp(260px,34vw,430px);object-fit:cover;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.illustration-portfolio-card:hover .illustration-artwork-frame img{transform:scale(1.035)}
+.illustration-artwork-frame figcaption{position:absolute;left:15px;right:15px;bottom:14px;padding:11px 13px;background:rgba(24,30,28,.78);color:#fff;font:500 1.1rem/1.15 var(--serif);backdrop-filter:blur(8px)}
+.illustration-card-copy{padding:21px 22px 18px}
+.illustration-card-copy h3{margin-top:0}
+.illustration-card-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:auto;padding:13px 17px;border-top:1px solid var(--line);font-size:.62rem;color:var(--muted)}
+.illustration-card-footer span:last-child{white-space:nowrap;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--gold)}
+.illustration-showcase-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 24px;background:var(--charcoal);color:var(--ivory)}
+.illustration-showcase-cta .eyebrow{color:var(--gold)}
+.illustration-showcase-cta h3{font:600 clamp(1.5rem,2.7vw,2.2rem)/1.05 var(--serif);margin:0}
+.illustration-showcase-cta .text-link{color:var(--ivory);border-color:var(--gold);white-space:nowrap}
+[data-theme="dark"] .portfolio-illustration-showcase{background:var(--paper)}
+[data-theme="dark"] .illustration-portfolio-card{background:var(--surface)}
+@media(max-width:900px){.illustration-book-layout{grid-template-columns:minmax(130px,.65fr) minmax(0,1.35fr);gap:16px;padding:17px}.illustration-card-footer{align-items:flex-start;flex-direction:column;gap:5px}}
+@media(max-width:700px){.portfolio-illustration-showcase{padding:22px 16px}.illustration-showcase-heading{grid-template-columns:1fr;gap:12px}.illustration-portfolio-grid{grid-template-columns:1fr}.illustration-book-layout{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.illustration-artwork-frame img{height:340px}.illustration-showcase-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.illustration-book-layout{grid-template-columns:1fr}.illustration-book-cover img{max-height:400px}.illustration-book-spreads{gap:6px}.illustration-book-spreads figcaption{font-size:.52rem}.illustration-card-topline{font-size:.55rem;padding:12px}.illustration-artwork-frame img{height:290px}}
+@media(prefers-reduced-motion:reduce){.illustration-portfolio-card,.illustration-artwork-frame img{transition:none}.illustration-portfolio-card:hover,.illustration-portfolio-card:hover .illustration-artwork-frame img{transform:none}}
