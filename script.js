@@ -89,10 +89,12 @@
       '.portfolio-item > *, .project-journey [data-motion-reveal], ' +
       '.prose > *, .policy-draft > *, .faq-list > *, .team-grid > *, ' +
       '.pricing-cards > *, .maintenance-cards > *, .resource-guides > *, ' +
-      '.contact-layout > *, .resource-guide, .price-row, .team-card'
+      '.contact-layout > *, .resource-guide, .price-row, .team-card, ' +
+      '.home-service-card, .live-demo-home-grid article'
     );
     const parallaxTargets = document.querySelectorAll(
-      '.hero-visual img, .portfolio-figure img, .image-pair img'
+      '.hero-visual img, .portfolio-figure img, .image-pair img, ' +
+      '.home-service-art img, .live-demo-home-image img'
     );
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
