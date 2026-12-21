@@ -57,3 +57,19 @@
 .site-shell .footer-row{align-items:center}
 @media(max-width:800px){.site-shell .hero-art{min-height:300px;order:0}.site-shell .hero{padding-top:35px}.site-shell .hero>div:first-child{order:1}.site-shell .hero-art{order:0}}
 @media(max-width:540px){.site-shell .hero-art{min-height:245px;border-width:6px}.site-shell .card{min-height:0}.site-shell .property-art{height:190px}}
+
+/* Shared viewport containment for all embedded Live Website demonstrations. */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{position:relative}
+img,video,iframe,svg{max-inline-size:100%}
+.site-shell,.site-header,main,section,.site-footer,.wrap,.hero,.page-head,
+.card-grid,.property-grid,.footer-row,.contact-panel{min-width:0;max-width:100%}
+.site-shell{width:100%;overflow-x:clip}
+.site-shell .wrap{width:min(1160px,calc(100% - 30px));margin-inline:auto}
+.site-shell .hero>*{min-width:0;max-width:100%}
+@media(max-width:700px){
+ .site-shell,.site-shell main{width:100%;min-width:0}
+ .site-shell .wrap{width:calc(100% - 30px)}
+ .site-shell .hero{grid-template-columns:minmax(0,1fr);min-width:0}
+ .site-shell h1,.site-shell h2,.site-shell h3{overflow-wrap:anywhere}
+}
