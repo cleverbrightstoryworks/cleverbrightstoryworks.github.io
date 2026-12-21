@@ -103,4 +103,28 @@ if(personalRoot){
  }
 }
 
+
+/* Shared light/dark appearance control for every CleverBright live-website demonstration. */
+const subThemeKey='cleverbright-live-sites-theme';
+const subThemeRoot=document.documentElement;
+let subTheme='light';
+try{subTheme=localStorage.getItem(subThemeKey)|| (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}
+if(subTheme!=='dark'&&subTheme!=='light')subTheme='light';
+subThemeRoot.setAttribute('data-subtheme',subTheme);
+const themeHost=document.querySelector('.personal-nav-wrap')||document.querySelector('.nav');
+if(themeHost&&!themeHost.querySelector('.sub-theme-toggle')){
+ const themeButton=document.createElement('button');
+ themeButton.type='button';themeButton.className='sub-theme-toggle';
+ themeButton.setAttribute('aria-label','Switch colour theme');
+ const paintTheme=()=>{themeButton.textContent=subTheme==='dark'?'☀ Light':'☾ Dark';themeButton.setAttribute('aria-pressed',String(subTheme==='dark'));};
+ paintTheme();
+ themeButton.addEventListener('click',()=>{
+  subTheme=subTheme==='dark'?'light':'dark';
+  subThemeRoot.setAttribute('data-subtheme',subTheme);
+  try{localStorage.setItem(subThemeKey,subTheme);}catch(e){}
+  paintTheme();
+ });
+ themeHost.appendChild(themeButton);
+}
+
 })();
