@@ -323,3 +323,16 @@ img,video,iframe,svg{max-inline-size:100%}
  .organisation .property-art{aspect-ratio:16/9}
 }
 @media(prefers-reduced-motion:reduce){.organisation [data-gw-reveal]{opacity:1;transform:none}.organisation .gw-art-link img,.organisation .gw-hero-art img{transition:none}}
+
+/* Goody Wonder homepage: use the navigation designed into the hero artwork. */
+.organisation.home-demo .site-header{display:none}
+.organisation.home-demo .gw-hero-art{position:relative}
+.organisation.home-demo .gw-image-nav{position:absolute;z-index:5;top:3.1%;left:19.1%;width:60%;display:flex;align-items:center;justify-content:space-between;gap:.25%;min-height:6.2%;padding:0 .3%;font-size:clamp(7px,.78vw,14px);font-weight:650;line-height:1;color:#243144}
+.organisation.home-demo .gw-image-nav a{display:inline-block;padding:clamp(3px,.45vw,8px) clamp(2px,.35vw,7px);white-space:nowrap;text-decoration:none;border-radius:2px;transition:color .18s,background .18s,transform .18s}
+.organisation.home-demo .gw-image-nav a:hover,.organisation.home-demo .gw-image-nav a:focus-visible{color:#fff;background:#183b78;outline:2px solid #fff;outline-offset:1px;transform:translateY(-1px)}
+.organisation.home-demo .gw-image-nav a:focus-visible{outline-offset:3px}
+@media(max-width:700px){
+ .organisation.home-demo .gw-image-nav{top:3.05%;left:18.5%;width:62%;gap:0;justify-content:space-between;min-height:7%;font-size:clamp(4px,1.25vw,8px)}
+ .organisation.home-demo .gw-image-nav a{padding:2px 1px;white-space:nowrap}
+}
+@media(max-width:420px){.organisation.home-demo .gw-image-nav{left:18%;width:64%;font-size:4px}}
