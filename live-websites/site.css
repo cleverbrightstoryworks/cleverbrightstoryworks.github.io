@@ -573,3 +573,8 @@ html[data-subtheme="dark"] .organisation .search-row select{background:#121d2c;c
 html[data-subtheme="dark"] .school .school-section-heading :is(h1,h2,h3),
 html[data-subtheme="dark"] .personal-page :is(.personal-section-heading h2,.personal-about-copy h1){color:#f0e9dd}
 html[data-subtheme="dark"] .sub-theme-toggle:focus-visible{outline:2px solid #e2b56e;outline-offset:3px}
+
+/* Clever Okpo header artwork 3 — preserve source sharpness at every viewport */
+.personal-hero-image{background:#142541;isolation:isolate}
+.personal-hero-image>img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;image-rendering:auto;filter:none;transform:none}
+@media(min-width:1600px){.personal-hero-image>img{max-width:1920px;margin-inline:auto}}
