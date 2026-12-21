@@ -578,3 +578,6 @@ html[data-subtheme="dark"] .sub-theme-toggle:focus-visible{outline:2px solid #e2
 .personal-hero-image{background:#142541;isolation:isolate}
 .personal-hero-image>img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;image-rendering:auto;filter:none;transform:none}
 @media(min-width:1600px){.personal-hero-image>img{max-width:1920px;margin-inline:auto}}
+
+/* Accessible text heading for the image-led personal portfolio hero. */
+.personal-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
