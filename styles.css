@@ -725,7 +725,16 @@ html[data-theme="dark"] .pricing-page .form-note{background:rgba(182,154,104,.12
 @media(max-width:650px){.pricing-page .pricing-main-cards,.pricing-page .pricing-school-options,.pricing-page .maintenance-cards{grid-template-columns:1fr}.pricing-page .pricing-tier-premium{grid-column:auto}.pricing-page .pricing-tier{padding:24px 21px}.pricing-page .pricing-school{margin:42px 0 30px}.pricing-page .price-row{align-items:flex-start}.pricing-page .price-dual{min-width:125px}}
 @media(prefers-reduced-motion:reduce){.pricing-page .pricing-tier{transition:none}.pricing-page .pricing-tier:hover{transform:none}}
 
-/* Website portfolio concepts */
+/* Live Website portfolio cards */
+.website-portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-bottom:clamp(42px,6vw,68px)}
+.website-portfolio-card{min-width:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.website-portfolio-card .portfolio-figure{border:0;margin:0}
+.website-portfolio-card .portfolio-figure img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:contain;background:var(--bg)}
+.website-portfolio-actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding:16px 18px 19px;border-top:1px solid var(--line)}
+.website-portfolio-actions .text-link{font-size:.82rem;font-weight:700;white-space:nowrap}
+@media(max-width:850px){.website-portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.website-portfolio-grid{grid-template-columns:1fr;gap:14px}.website-portfolio-actions{padding:14px 16px 17px;gap:10px 20px}.website-portfolio-card .portfolio-figure img{aspect-ratio:16/10}}
+
 .website-portfolio-intro{max-width:760px;margin:0 0 22px}
 .website-portfolio-intro h2{font:600 clamp(2rem,4vw,3rem)/1.05 var(--serif);margin:0 0 10px}
 .website-portfolio-intro>p:last-child{max-width:650px;color:var(--muted);margin:0}
