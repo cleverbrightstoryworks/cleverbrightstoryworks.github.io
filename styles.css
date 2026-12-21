@@ -778,3 +778,38 @@ html[data-theme="dark"] .pricing-page .form-note{background:rgba(182,154,104,.12
 .website-portfolio-actions .text-link{font-size:.75rem}
 @media(max-width:760px){.live-demo-home-grid{grid-template-columns:1fr 1fr}.live-demo-home-grid article:last-child{grid-column:1/-1}}
 @media(max-width:560px){.live-demo-home-grid{grid-template-columns:1fr}.live-demo-home-grid article:last-child{grid-column:auto}.website-portfolio-grid{grid-template-columns:1fr}.website-portfolio-card .portfolio-figure img{aspect-ratio:1.25}.website-portfolio-actions{justify-content:flex-start;gap:18px}.hero-visual img{height:290px}}
+
+/* Global mobile viewport containment — prevent horizontal page drift on phones. */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{position:relative}
+img,video,iframe,svg{max-inline-size:100%}
+.site-header,.site-footer,main,section,.wrap,.nav,.hero,.page-hero,.footer-grid,
+.three-cards,.service-grid,.split-section,.process-row,.portfolio-list,.contact-layout,
+.home-service-gallery,.home-service-card{min-width:0;max-width:100%}
+.wrap{width:min(var(--max),calc(100% - 30px))}
+.nav{width:100%;min-width:0}
+.nav-links{min-width:0;max-width:100%}
+.nav-links>*{min-width:0;max-width:100%}
+@media(max-width:1100px){
+ .nav{width:100%;flex-wrap:wrap}
+ .nav-links{width:100%;max-width:100%;white-space:normal}
+}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 30px);margin-inline:auto}
+ .hero,.section,.page-hero,.site-footer{max-width:100%;min-width:0}
+ .hero h1,.page-hero h1,.section-heading h2{overflow-wrap:anywhere}
+ .hero-visual,.hero-visual img{min-width:0;max-width:100%}
+ .nav{gap:8px}
+}
+
+/* Homepage service artwork: let the designed image carry the message. */
+.home-service-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.home-service-card{min-width:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);transition:transform .25s ease,box-shadow .25s ease}
+.home-service-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px #24232116}
+.home-service-art{display:block;overflow:hidden;background:var(--paper);line-height:0}
+.home-service-art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .65s ease}
+.home-service-card:hover .home-service-art img{transform:scale(1.025)}
+.home-service-links{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:13px 17px 17px;border-top:1px solid var(--line)}
+.home-service-links .text-link{margin:0;font-size:.82rem}
+@media(max-width:850px){.home-service-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.home-service-card:last-child{grid-column:1/-1}}
+@media(max-width:600px){.home-service-gallery{grid-template-columns:1fr;gap:16px}.home-service-card:last-child{grid-column:auto}.home-service-art img{aspect-ratio:3/2;object-fit:cover}.home-service-links{padding:12px 15px 15px}}
