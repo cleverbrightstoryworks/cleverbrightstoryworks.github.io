@@ -336,3 +336,60 @@ img,video,iframe,svg{max-inline-size:100%}
  .organisation.home-demo .gw-image-nav a{padding:2px 1px;white-space:nowrap}
 }
 @media(max-width:420px){.organisation.home-demo .gw-image-nav{left:18%;width:64%;font-size:4px}}
+
+/* Goody Wonder — residential collection: editorial, image-led and useful */
+.gw-collection{padding:clamp(58px,8vw,104px) 0;background:#f7f5ef}
+.gw-collection-heading{display:grid;grid-template-columns:1fr minmax(250px,.62fr);gap:42px;align-items:end;margin-bottom:36px}
+.gw-collection-heading .eyebrow{margin-bottom:12px;color:#a46e42}
+.gw-collection-heading h2{margin:0;font:700 clamp(2.35rem,5vw,4.5rem)/.98 Georgia,serif;letter-spacing:-.05em;color:#18243a;max-width:700px}
+.gw-collection-heading>p{margin:0 0 5px;color:#657080;line-height:1.8;max-width:460px}
+.gw-concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}
+.gw-concept-card{min-width:0;background:#fff;box-shadow:0 12px 36px #18243a0d;transition:box-shadow .3s,transform .3s}
+.gw-concept-card:hover{box-shadow:0 22px 48px #18243a1c;transform:translateY(-4px)}
+.gw-concept-image{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;background:#d9d5cc}
+.gw-concept-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.gw-concept-image:hover img{transform:scale(1.035);filter:saturate(1.06)}
+.gw-concept-number{position:absolute;left:18px;top:17px;padding:7px 10px;background:#17283fe8;color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.15em}
+.gw-concept-arrow{position:absolute;right:17px;bottom:17px;width:42px;height:42px;display:grid;place-items:center;background:#f1c66a;color:#18243a;font-size:1.25rem;transition:background .2s,transform .2s}
+.gw-concept-image:hover .gw-concept-arrow{background:#ef755e;transform:translate(2px,-2px)}
+.gw-concept-copy{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;padding:22px 23px 24px}
+.gw-concept-kicker{font-size:.59rem;font-weight:900;letter-spacing:.16em;color:#a46e42}
+.gw-concept-copy h3{margin:7px 0 8px;font:700 clamp(1.3rem,2vw,1.8rem)/1.05 Georgia,serif;color:#18243a}
+.gw-concept-copy p{margin:0;color:#6b7480;font-size:.84rem;line-height:1.65;max-width:420px}
+.gw-concept-copy>a{flex:0 0 auto;padding-bottom:5px;border-bottom:1px solid #e77860;color:#243b5b;font-size:.72rem;font-weight:800;white-space:nowrap}
+.gw-concept-copy>a span{color:#e77860;margin-left:7px}
+.gw-collection-footnote{margin:25px 0 0;color:#7b818a;font-size:.68rem;letter-spacing:.02em}
+.gw-detail-hero{padding:clamp(38px,6vw,72px) 0 24px;background:#f5f2eb}
+.gw-detail-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(24px,5vw,68px);align-items:center}
+.gw-detail-copy .eyebrow{color:#a46e42}
+.gw-detail-copy h1{margin:0 0 18px;font:700 clamp(2.5rem,5vw,4.8rem)/.96 Georgia,serif;letter-spacing:-.05em}
+.gw-detail-copy>p:not(.eyebrow){color:#667080;line-height:1.85}
+.gw-detail-image{display:block;overflow:hidden;background:#ddd7ca;aspect-ratio:16/9;box-shadow:0 22px 55px #18243a20}
+.gw-detail-image img{width:100%;height:100%;object-fit:cover}
+.gw-detail-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.gw-detail-actions .button{background:#285de8;border-color:#285de8}
+.gw-detail-actions .button.ghost{background:transparent;color:#18243a;border-color:#b9b6ad}
+.gw-concept-story{padding:clamp(48px,7vw,84px) 0;background:#fff}
+.gw-concept-story-inner{display:grid;grid-template-columns:.65fr 1fr;gap:42px;align-items:start}
+.gw-concept-story h2{margin:0;font:700 clamp(1.9rem,3.5vw,3rem)/1.05 Georgia,serif}
+.gw-concept-story p{margin:0;color:#68717e;line-height:1.85}
+.gw-interior-section{padding:clamp(54px,8vw,96px) 0;background:#18253a;color:#fff}
+.gw-interior-heading{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:28px}
+.gw-interior-heading h2{margin:0;font:700 clamp(2rem,4vw,3.4rem)/1 Georgia,serif;letter-spacing:-.035em}
+.gw-interior-heading p{max-width:390px;margin:0;color:#d3d9e1;font-size:.83rem;line-height:1.75}
+.gw-interior-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gw-interior-card{margin:0;min-width:0}
+.gw-interior-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .55s,filter .4s}
+.gw-interior-card:hover img{transform:scale(1.025);filter:saturate(1.08)}
+.gw-interior-card figcaption{padding:13px 2px 0;color:#f2cd7c;font-size:.67rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.gw-detail-disclosure{margin-top:24px;color:#c5ced9;font-size:.7rem;line-height:1.7}
+@media(max-width:760px){
+ .gw-collection-heading,.gw-detail-layout,.gw-concept-story-inner{grid-template-columns:1fr;gap:18px}
+ .gw-concept-grid{grid-template-columns:1fr;gap:22px}
+ .gw-concept-copy{padding:18px;align-items:flex-start;flex-direction:column;gap:14px}
+ .gw-concept-copy>a{align-self:flex-start}
+ .gw-interior-heading{align-items:flex-start;flex-direction:column;gap:12px}
+ .gw-interior-grid{grid-template-columns:1fr;gap:22px}
+ .gw-interior-card img{aspect-ratio:16/9}
+ .gw-detail-copy h1{max-width:620px}
+}
