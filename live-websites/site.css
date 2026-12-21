@@ -16,9 +16,9 @@
 .personal-insight-banner img{width:100%;height:100%;object-fit:cover;object-position:center 52%;opacity:.82}
 .personal-project-card{background-size:cover;background-position:center;isolation:isolate}
 .personal-project-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#12243b55 0%,#12243bdb 100%)}
-.project-cb{background-image:url("../Clever%20Okpo%20%E2%80%94%20Portfolio_20261221_022454_0000.webp")}
-.project-fact{background-image:url("../skills%20sub%20card%20(F.%20A.%20C.%20T).webp")}
-.project-engineering{background-image:url("../Clever%20Okpo%20sub%20about.webp")}
+
+
+
 .personal-education{background-image:linear-gradient(90deg,#eee9dfef,#eee9dfef),url("../Clever%20Okpo%20sub%20about.webp");background-size:cover;background-position:center}
 @media(max-width:850px){.personal-hero-visual .personal-hero-person{left:4%;width:min(65%,360px);height:95%}}
 @media(max-width:580px){.personal-hero-visual{min-height:310px}.personal-hero-visual .personal-hero-person{left:3%;width:74%;height:96%}.personal-insight-banner{height:150px}.personal-project-card{background-position:center 38%}}
@@ -438,3 +438,11 @@ img,video,iframe,svg{max-inline-size:100%}
  .organisation .gw-collection-heading h2{font-size:clamp(2.8rem,12vw,4rem)}
  .organisation .gw-detail-copy h1{font-size:clamp(3rem,13vw,4.5rem)}
 }
+
+/* PERSONAL PORTFOLIO — progressive loading, calm reveals and responsive gesture feedback */
+.personal-page [data-personal-reveal]{opacity:0;transform:translate3d(0,22px,0);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--personal-delay,0ms)}
+.personal-page [data-personal-reveal].personal-visible{opacity:1;transform:translate3d(0,0,0)}
+.personal-page .personal-project-card,.personal-page .personal-skill,.personal-page .personal-experience-grid article,.personal-page .personal-insight-grid article{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;will-change:transform}
+.personal-page .personal-project-card:hover,.personal-page .personal-skill:hover,.personal-page .personal-experience-grid article:hover,.personal-page .personal-insight-grid article:hover{box-shadow:0 20px 44px #10223b18}
+.personal-page .personal-project-card:focus-within,.personal-page .personal-skill:focus-within{outline:2px solid #c69b68;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.personal-page [data-personal-reveal]{opacity:1;transform:none;transition:none}.personal-page .personal-project-card,.personal-page .personal-skill,.personal-page .personal-experience-grid article,.personal-page .personal-insight-grid article{transition:none;transform:none}}
