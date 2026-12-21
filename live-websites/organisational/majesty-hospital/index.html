@@ -87,7 +87,7 @@ body.dark .text-link{color:#a6dfb9;border-color:#47795d}
 </main>
 <footer class="footer"><div class="container footer-row"><div><strong>Majesty Hospital &amp; Eye Clinic</strong><br><small>Website preview concept · Uyo, Akwa Ibom State</small></div><div class="footer-links"><a href="#services">Services</a><a href="#visit">Visit</a><a href="#contact">Contact</a></div><small>Preview design by CleverBright StoryWorks</small></div></footer>
 <a class="button floating-call" href="tel:+2347038611692" aria-label="Call Majesty Hospital">☎ Call now</a>
-<script src="../../site.js?v=20261222subsite1" defer></script>
+<script src="../../site.js?v=20261222subsite2" defer></script>
 <script>
 (()=>{const body=document.body,theme=document.querySelector('.theme-toggle');const saved=localStorage.getItem('majesty-preview-theme');if(saved==='dark')body.classList.add('dark');const paint=()=>{theme.textContent=body.classList.contains('dark')?'☀ Light':'☾ Dark'};paint();theme.addEventListener('click',()=>{body.classList.toggle('dark');localStorage.setItem('majesty-preview-theme',body.classList.contains('dark')?'dark':'light');paint()});const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});items.forEach(item=>observer.observe(item))}else items.forEach(item=>item.classList.add('visible'))})();
 </script>
