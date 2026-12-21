@@ -244,3 +244,13 @@ img,video,iframe,svg{max-inline-size:100%}
  .school-space-card,.school-about-photo,.school-about-hall{width:100%;height:auto;min-height:0;aspect-ratio:16/9}
  .school-space-card img,.school-about-photo img,.school-about-hall img{width:100%;height:100%;min-height:0;aspect-ratio:16/9;object-fit:cover}
 }
+
+/* Persistent route back to the CleverBright StoryWorks main website */
+.main-site-escape{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:8px 18px;background:#132c4a;color:#fff;text-decoration:none;font:600 12px/1.2 Inter,Arial,sans-serif;letter-spacing:.025em;border-bottom:1px solid #d9b65c}
+.main-site-escape>span:first-child{font-size:19px;line-height:1;color:#f3c85b;transition:transform .2s}
+.main-site-escape strong{color:#f3c85b;font-weight:800}
+.main-site-escape-note{margin-left:8px;padding-left:12px;border-left:1px solid #ffffff45;color:#d9e1eb;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.main-site-escape:hover{background:#1b3c63}
+.main-site-escape:hover>span:first-child{transform:translateX(-4px)}
+.personal-page .main-site-escape{background:#172b49}
+@media(max-width:600px){.main-site-escape{min-height:40px;font-size:11px;padding:8px 10px;gap:7px}.main-site-escape-note{font-size:9px;margin-left:4px;padding-left:8px}}
