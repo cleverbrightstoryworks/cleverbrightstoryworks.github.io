@@ -241,7 +241,10 @@
       section.hidden = !visible;
       const input = section.querySelector('input');
       if (input) {
-        input.required = visible;
+        // The intl-tel-input widget can make Chrome's native focus validation
+        // target the wrong element. Validate WhatsApp numbers in the submit
+        // handler below instead of using the browser's required constraint.
+        input.required = visible && input.name !== 'whatsapp_number';
         if (!visible) {
           input.value = '';
           if (phoneError) {
