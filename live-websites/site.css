@@ -100,3 +100,89 @@ img,video,iframe,svg{max-inline-size:100%}
 .school-header-campus{left:30.7%;width:21.7%}
 .school-header-hotspot:focus-visible{outline:2px solid #fff}
 @media(max-width:600px){.school-header-hotspot{top:81.5%;height:9.5%}.school-header-admissions{left:7.5%;width:21.7%}.school-header-campus{left:30.7%;width:21.7%}}
+
+/* SCHOOL DEMONSTRATION — playful editorial direction */
+.school{--school-navy:#142b4b;--school-blue:#2457a6;--school-coral:#ff725e;--school-yellow:#f4c95d;--school-mint:#b9dfd0;--school-lilac:#d9d2f2;--school-paper:#fffaf0;--school-ink:#182b43;background:var(--school-paper);color:var(--school-ink)}
+.school .top-note{background:var(--school-navy);letter-spacing:.13em}
+.school .site-header{background:rgba(255,250,240,.96);border-bottom:1px solid #e8dfd0}
+.school .brand{color:var(--school-navy)}
+.school .brand small{color:#758092;letter-spacing:.17em}
+.school .nav-links a{position:relative}
+.school .nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;background:var(--school-coral);transition:right .25s ease}
+.school .nav-links a:hover:after,.school .nav-links a[aria-current=page]:after{right:0}
+.school-hero-image{position:relative;width:100%;overflow:hidden;line-height:0;background:var(--school-navy)}
+.school-hero-image>img{display:block;width:100%;height:auto;max-width:none}
+.school-welcome-ribbon{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,38px);flex-wrap:wrap;padding:16px 20px;background:var(--school-yellow);color:var(--school-navy);font-size:.68rem;font-weight:900;letter-spacing:.16em}
+.school-welcome-ribbon i{font-style:normal;color:var(--school-coral);font-size:1.15rem}
+.school .section{padding-block:clamp(62px,8vw,104px)}
+.school-intro{background:var(--school-paper)}
+.school-intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,6vw,80px);align-items:center}
+.school-intro-copy h1{font:800 clamp(2.8rem,6vw,5.4rem)/.98 Georgia,serif;letter-spacing:-.055em;color:var(--school-navy);margin:0 0 22px;max-width:650px}
+.school-intro-copy h1 em{font-style:italic;color:var(--school-blue);text-decoration:underline;text-decoration-color:var(--school-yellow);text-decoration-thickness:7px;text-underline-offset:7px}
+.school-intro-copy>p:not(.eyebrow){max-width:560px;color:#667184;font-size:1.02rem;line-height:1.85}
+.school .button{background:var(--school-coral);border-color:var(--school-coral);color:#fff;border-radius:3px;padding:14px 20px;box-shadow:0 7px 0 #d95749;transition:transform .2s,box-shadow .2s,background .2s}
+.school .button:hover{transform:translateY(-3px);box-shadow:0 10px 0 #d95749;background:#ef604e}
+.school .button:active{transform:translateY(2px);box-shadow:0 3px 0 #d95749}
+.school .button.ghost{background:transparent;border-color:var(--school-navy);color:var(--school-navy);box-shadow:none}
+.school-sticker-board{position:relative;min-height:350px;border-radius:48% 52% 42% 58%/55% 40% 60% 45%;background:linear-gradient(145deg,#dcefe5,#f4e7c9);display:grid;place-items:center;isolation:isolate}
+.school-sticker{position:absolute;display:grid;place-items:center;text-align:center;font-weight:900;box-shadow:0 14px 30px #17243a16;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.school-sticker b{font-size:1.8rem}
+.sticker-sun{width:142px;height:142px;border-radius:50%;background:var(--school-yellow);color:var(--school-navy);font-size:1.12rem;left:8%;top:8%;transform:rotate(-12deg)}
+.sticker-star{width:126px;height:126px;clip-path:polygon(50% 0,62% 34%,98% 35%,70% 57%,80% 94%,50% 72%,20% 94%,30% 57%,2% 35%,38% 34%);background:var(--school-coral);color:#fff;right:7%;top:13%;transform:rotate(9deg)}
+.sticker-book{width:150px;height:115px;border-radius:20px 4px 20px 4px;background:var(--school-blue);color:#fff;left:25%;bottom:9%;transform:rotate(-7deg)}
+.sticker-note{width:145px;height:108px;padding:10px;background:var(--school-lilac);color:var(--school-navy);right:5%;bottom:8%;transform:rotate(7deg);font:700 1rem/1.3 Georgia,serif}
+.school-discover{background:#f0f4f8}
+.school .section-head h2{font:800 clamp(2.3rem,4.8vw,4rem)/1.02 Georgia,serif;color:var(--school-navy);letter-spacing:-.04em}
+.school-section-heading h2 span{color:var(--school-blue)}
+.school .section-head>p:last-child{max-width:690px;line-height:1.8}
+.school-experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.school-experience-card{position:relative;display:flex;min-height:330px;flex-direction:column;align-items:flex-start;padding:26px;border-radius:5px;overflow:hidden;color:var(--school-navy);background:var(--school-yellow);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+.school-experience-card:before{content:"";position:absolute;width:190px;height:190px;border:1px solid currentColor;border-radius:50%;right:-55px;top:-55px;opacity:.22;transition:transform .5s}
+.school-experience-card:hover:before{transform:scale(1.45)}
+.experience-discovery{background:var(--school-mint)}
+.experience-community{background:var(--school-lilac)}
+.experience-icon{font-size:2.4rem;line-height:1;margin-bottom:26px}
+.experience-number{font-size:.66rem;font-weight:900;letter-spacing:.16em;opacity:.72}
+.school-experience-card h3{font:800 2rem/1.02 Georgia,serif;margin:18px 0 10px;max-width:240px}
+.school-experience-card p{max-width:270px;color:#31465d;line-height:1.75}
+.experience-link{margin-top:auto;padding-top:18px;font-weight:800;font-size:.78rem;border-bottom:1px solid currentColor}
+.school-pathway{background:var(--school-navy);color:#fff}
+.school-pathway-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,7vw,90px);align-items:center}
+.school-pathway h2,.school-faq h2{font:800 clamp(2.3rem,4.8vw,4rem)/1.03 Georgia,serif;letter-spacing:-.04em;margin:0 0 18px}
+.school-pathway p:not(.eyebrow){color:#c8d3e1;line-height:1.85}
+.school .eyebrow{color:#bf8b3c}
+.school-pathway .eyebrow{color:var(--school-yellow)}
+.school-inline-link{display:inline-block;margin-top:16px;color:var(--school-yellow);font-weight:800;border-bottom:1px solid currentColor;padding-bottom:5px}
+.school-step-list{border-top:1px solid #ffffff38}
+.school-step-list>a{display:grid;grid-template-columns:46px 1fr 25px;gap:14px;align-items:center;padding:20px 4px;border-bottom:1px solid #ffffff38;transition:padding .25s,color .25s}
+.school-step-list>a:hover{padding-inline:13px;color:var(--school-yellow)}
+.school-step-list>a>span{color:var(--school-yellow);font-weight:900;font-size:.76rem}
+.school-step-list b,.school-step-list small{display:block}
+.school-step-list small{color:#c8d3e1;margin-top:3px}
+.school-faq{background:#fffaf0}
+.school-faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.school-faq-list details{border-top:1px solid #dcd5c8;padding:18px 0}
+.school-faq-list details:last-child{border-bottom:1px solid #dcd5c8}
+.school-faq-list summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:18px}
+.school-faq-list summary:after{content:"+";font-size:1.3rem;color:var(--school-coral);transition:transform .2s}
+.school-faq-list details[open] summary:after{transform:rotate(45deg)}
+.school-faq-list details p{color:#687386;line-height:1.8;max-width:650px}
+.school-final-cta{padding:clamp(58px,8vw,100px) 0;background:var(--school-coral);color:#fff;text-align:center}
+.school-final-cta-inner{max-width:850px}
+.school-final-cta .eyebrow{color:#fff4d4}
+.school-final-cta h2{font:800 clamp(2.4rem,5vw,4.4rem)/1 Georgia,serif;letter-spacing:-.045em;margin:0 auto 18px}
+.school-final-cta p:not(.eyebrow){max-width:650px;margin:0 auto 25px;color:#fff2ed}
+.school-final-cta .button{background:var(--school-navy);border-color:var(--school-navy);box-shadow:0 7px 0 #0d1d34}
+.school .card,.school .feature,.school-experience-card,.school-step-list>a,.school-faq-list details{transform-style:preserve-3d}
+.school .card,.school .feature{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.school .card:hover,.school .feature:hover{transform:translateY(-6px);box-shadow:0 18px 38px #142b4b18;border-color:#e3b55c}
+.school .card:active,.school-experience-card:active{transform:scale(.985)}
+.school [data-school-reveal]{opacity:0;transform:translate3d(0,22px,0);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--school-delay,0ms)}
+.school [data-school-reveal].school-visible{opacity:1;transform:translate3d(0,0,0)}
+.school [data-school-reveal][data-school-direction="left"]{transform:translate3d(-22px,0,0)}
+.school [data-school-reveal][data-school-direction="right"]{transform:translate3d(22px,0,0)}
+.school [data-school-reveal].school-visible[data-school-direction]{transform:translate3d(0,0,0)}
+@media(max-width:850px){.school-intro-grid,.school-pathway-grid,.school-faq-grid{grid-template-columns:1fr}.school-sticker-board{min-height:290px;max-width:520px;margin:auto}.school-experience-grid{grid-template-columns:1fr 1fr}.school-experience-card:last-child{grid-column:1/-1}}
+@media(max-width:560px){.school .section{padding-block:52px}.school-welcome-ribbon{gap:9px;padding:13px 12px;font-size:.55rem}.school-intro-grid{gap:28px}.school-sticker-board{min-height:250px}.sticker-sun{width:112px;height:112px}.sticker-star{width:102px;height:102px}.sticker-book{width:120px;height:94px}.sticker-note{width:116px;height:88px;font-size:.84rem}.school-experience-grid{grid-template-columns:1fr}.school-experience-card,.school-experience-card:last-child{grid-column:auto;min-height:270px;padding:22px}.school-pathway-grid,.school-faq-grid{gap:28px}.school-step-list>a{grid-template-columns:34px 1fr 20px;gap:9px}}
+@media(hover:hover) and (pointer:fine){.school-experience-card:hover{box-shadow:0 25px 55px #142b4b25}.school-sticker-board:hover .sticker-sun{transform:translate(5px,-5px) rotate(-7deg)}.school-sticker-board:hover .sticker-star{transform:translate(-5px,-5px) rotate(14deg)}.school-sticker-board:hover .sticker-book{transform:translate(5px,4px) rotate(-3deg)}.school-sticker-board:hover .sticker-note{transform:translate(-4px,3px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.school *, .school *:before,.school *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.school [data-school-reveal]{opacity:1;transform:none}}
