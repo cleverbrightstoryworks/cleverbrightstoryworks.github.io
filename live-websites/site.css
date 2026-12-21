@@ -551,3 +551,25 @@ html[data-subtheme="dark"] .personal-page :is(.personal-nav-wrap,.personal-heade
 html[data-subtheme="dark"] .personal-page :is(.personal-about,.personal-section-heading),html[data-subtheme="dark"] .school :is(.school-section,.school-final-cta){background:#111b29}
 html[data-subtheme="dark"] .personal-page a,html[data-subtheme="dark"] .school a{color:inherit}
 @media(prefers-reduced-motion:reduce){.gw-category-grid>a,.gw-location-grid article,.gw-insight-grid article{transition:none}}
+
+/* Dark theme refinements for every Goody Wonder page type. */
+html[data-subtheme="dark"] .organisation .gw-visual-section,
+html[data-subtheme="dark"] .organisation .gw-property-banner,
+html[data-subtheme="dark"] .organisation .gw-location-section,
+html[data-subtheme="dark"] .organisation .gw-category-section{background:#111b29;color:#e9e6df}
+html[data-subtheme="dark"] .organisation .gw-collection-heading h2,
+html[data-subtheme="dark"] .organisation .gw-detail-copy h1,
+html[data-subtheme="dark"] .organisation .gw-concept-story h2,
+html[data-subtheme="dark"] .organisation .gw-interior-heading h2{color:#f0e9dd}
+html[data-subtheme="dark"] .organisation .gw-collection-heading>p,
+html[data-subtheme="dark"] .organisation .gw-detail-copy>p:not(.eyebrow),
+html[data-subtheme="dark"] .organisation .gw-concept-story p{color:#bac4d0}
+html[data-subtheme="dark"] .organisation .gw-concept-copy>a,
+html[data-subtheme="dark"] .organisation .gw-detail-actions .button.ghost{color:#e9e6df}
+html[data-subtheme="dark"] .organisation .gw-concept-copy{background:#1a2738}
+html[data-subtheme="dark"] .organisation .gw-collection-footnote{color:#aeb8c5}
+html[data-subtheme="dark"] .organisation .search-row input,
+html[data-subtheme="dark"] .organisation .search-row select{background:#121d2c;color:#f0ece4;border-color:#435269}
+html[data-subtheme="dark"] .school .school-section-heading :is(h1,h2,h3),
+html[data-subtheme="dark"] .personal-page :is(.personal-section-heading h2,.personal-about-copy h1){color:#f0e9dd}
+html[data-subtheme="dark"] .sub-theme-toggle:focus-visible{outline:2px solid #e2b56e;outline-offset:3px}
