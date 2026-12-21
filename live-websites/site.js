@@ -68,4 +68,15 @@ if(gwRoot){
  }
 }
 
+
+/* Pre-fill the fictional enquiry with the concept the visitor selected. */
+const enquiryForm=document.querySelector('#contact-enquiry');
+if(enquiryForm){
+ const params=new URLSearchParams(window.location.search);
+ const interest=params.get('interest');
+ const interestField=enquiryForm.querySelector('[name="Space of interest"]');
+ if(interest&&interestField){const option=[...interestField.options].find(o=>o.value===interest||o.text===interest);if(option)interestField.value=option.value||option.text;}
+ const locationField=enquiryForm.querySelector('[name="Preferred area"]');
+ if(params.get('concept')&&locationField)locationField.value='Enquiry about '+params.get('concept');
+}
 })();
