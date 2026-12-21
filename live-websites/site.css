@@ -186,3 +186,46 @@ img,video,iframe,svg{max-inline-size:100%}
 @media(max-width:560px){.school .section{padding-block:52px}.school-welcome-ribbon{gap:9px;padding:13px 12px;font-size:.55rem}.school-intro-grid{gap:28px}.school-sticker-board{min-height:250px}.sticker-sun{width:112px;height:112px}.sticker-star{width:102px;height:102px}.sticker-book{width:120px;height:94px}.sticker-note{width:116px;height:88px;font-size:.84rem}.school-experience-grid{grid-template-columns:1fr}.school-experience-card,.school-experience-card:last-child{grid-column:auto;min-height:270px;padding:22px}.school-pathway-grid,.school-faq-grid{gap:28px}.school-step-list>a{grid-template-columns:34px 1fr 20px;gap:9px}}
 @media(hover:hover) and (pointer:fine){.school-experience-card:hover{box-shadow:0 25px 55px #142b4b25}.school-sticker-board:hover .sticker-sun{transform:translate(5px,-5px) rotate(-7deg)}.school-sticker-board:hover .sticker-star{transform:translate(-5px,-5px) rotate(14deg)}.school-sticker-board:hover .sticker-book{transform:translate(5px,4px) rotate(-3deg)}.school-sticker-board:hover .sticker-note{transform:translate(-4px,3px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.school *, .school *:before,.school *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.school [data-school-reveal]{opacity:1;transform:none}}
+
+/* School campus imagery — crisp editorial crops with vivid colour accents */
+.school-spaces-section{padding:clamp(58px,8vw,104px) 0;background:#fff4df;overflow:hidden}
+.school-spaces-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:30px}
+.school-spaces-heading h2,.school-about-spaces h1{font:800 clamp(2.35rem,5vw,4.6rem)/.98 Georgia,serif;letter-spacing:-.045em;color:var(--school-navy);max-width:690px;margin:0}
+.school-spaces-heading h2 em,.school-about-spaces h1 em{color:#f0644e;font-style:normal}
+.school-spaces-heading>p{max-width:360px;color:#687386;line-height:1.8;margin:0 0 4px}
+.school-spaces-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;align-items:stretch}
+.school-space-card{position:relative;display:block;isolation:isolate;min-height:clamp(330px,48vw,590px);overflow:hidden;background:#172d4a;color:white;box-shadow:0 18px 44px #152b491a;transform:translateZ(0)}
+.school-space-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(1.13) contrast(1.06)}
+.school-space-campus img{object-position:center 54%}
+.school-space-hallway img{object-position:center 50%}
+.school-space-card:hover img{transform:scale(1.055);filter:saturate(1.28) contrast(1.08)}
+.space-image-shade{position:absolute;inset:0;background:linear-gradient(180deg,#071a3010 25%,#071a30d9 100%);z-index:1}
+.school-space-card:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff60;pointer-events:none;z-index:2}
+.space-index{position:absolute;top:28px;left:30px;z-index:3;font-size:.65rem;font-weight:900;letter-spacing:.17em;color:#fff}
+.space-card-copy{position:absolute;z-index:3;left:30px;right:25px;bottom:30px;display:flex;flex-direction:column;align-items:flex-start}
+.space-card-copy b{font:800 clamp(2rem,4vw,3.8rem)/1 Georgia,serif;letter-spacing:-.04em}
+.space-card-copy small{font-size:.9rem;color:#fff;margin-top:9px}
+.space-card-copy i{font-style:normal;margin-top:20px;padding:10px 14px;background:#f36d57;color:white;font-size:.72rem;font-weight:900;letter-spacing:.04em;transition:background .2s,transform .2s}
+.school-space-card:hover .space-card-copy i{background:#2457a6;transform:translateX(5px)}
+.school-spaces-note{display:flex;justify-content:space-between;gap:12px;padding-top:17px;color:#52617a;font-size:.61rem;font-weight:900;letter-spacing:.14em}
+.school-about-spaces{padding:clamp(55px,8vw,100px) 0;background:#f1f5f9}
+.school-about-spaces .school-spaces-heading{margin-bottom:34px}
+.school-about-image-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+.school-about-photo{position:relative;margin:0;overflow:hidden;min-height:400px;background:#142b4b;box-shadow:0 20px 45px #142b4b18}
+.school-about-photo img{display:block;width:100%;height:clamp(360px,48vw,610px);object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(1.12) contrast(1.05)}
+.school-about-campus img{object-position:center 55%}
+.school-about-hall{margin-top:70px}
+.school-about-hall img{height:clamp(330px,40vw,500px)}
+.school-about-photo:hover img{transform:scale(1.035);filter:saturate(1.25) contrast(1.08)}
+.school-about-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(transparent,#102743ed);color:white;display:flex;flex-direction:column;gap:6px}
+.school-about-photo figcaption span{font-size:.62rem;font-weight:900;letter-spacing:.15em;color:#f5ca62}
+.school-about-photo figcaption b{font:800 clamp(1.6rem,3vw,2.5rem)/1 Georgia,serif}
+.school-about-photo figcaption small{color:#e4eaf1}
+.school-about-callout{margin-top:38px;padding:clamp(25px,4vw,44px);background:#17345a;color:white;display:grid;grid-template-columns:52px 1fr auto;gap:20px;align-items:center;position:relative;overflow:hidden}
+.school-about-callout:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff22;border-radius:50%;right:10%;top:-170px;box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff08}
+.callout-spark{width:48px;height:48px;display:grid;place-items:center;background:#f5c85b;color:#17345a;border-radius:50%;font-size:1.8rem}
+.school-about-callout .eyebrow{color:#f5c85b}
+.school-about-callout h2{font:700 clamp(1.5rem,3vw,2.5rem)/1.08 Georgia,serif;margin:0;max-width:600px}
+.school-about-callout>a{position:relative;z-index:1;padding:13px 16px;background:#f36d57;color:white;font-size:.75rem;font-weight:900;white-space:nowrap}
+@media(max-width:700px){.school-spaces-heading{display:block}.school-spaces-heading>p{margin-top:16px}.school-spaces-grid,.school-about-image-grid{grid-template-columns:1fr}.school-space-card{min-height:390px}.school-space-hallway{min-height:340px}.school-spaces-note{flex-wrap:wrap;justify-content:flex-start}.school-about-hall{margin-top:0}.school-about-photo,.school-about-photo img,.school-about-hall img{min-height:340px;height:390px}.school-about-callout{grid-template-columns:42px 1fr}.school-about-callout>a{grid-column:2;justify-self:start}}
+@media(prefers-reduced-motion:reduce){.school-space-card img,.school-about-photo img{transition:none}}
