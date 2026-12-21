@@ -326,8 +326,9 @@ img,video,iframe,svg{max-inline-size:100%}
 @media(prefers-reduced-motion:reduce){.organisation [data-gw-reveal]{opacity:1;transform:none}.organisation .gw-art-link img,.organisation .gw-hero-art img{transition:none}}
 
 /* Goody Wonder homepage: use the navigation designed into the hero artwork. */
-.organisation.home-demo .site-header{display:none}
-.organisation.home-demo .gw-hero-visual{position:relative;width:min(1440px,calc(100% - 32px));margin:0 auto}\n.organisation.home-demo .gw-hero-visual .gw-hero-art{width:100%;margin:0}
+
+.organisation.home-demo .gw-hero-visual{position:relative;width:min(1440px,calc(100% - 32px));margin:0 auto}
+.organisation.home-demo .gw-hero-visual .gw-hero-art{width:100%;margin:0}
 .organisation.home-demo .gw-image-nav{position:absolute;z-index:5;top:3.1%;left:19.1%;width:60%;display:flex;align-items:center;justify-content:space-between;gap:.25%;min-height:6.2%;padding:0 .3%;font-size:clamp(7px,.78vw,14px);font-weight:650;line-height:1;color:#243144}
 .organisation.home-demo .gw-image-nav a{display:inline-block;padding:clamp(3px,.45vw,8px) clamp(2px,.35vw,7px);white-space:nowrap;text-decoration:none;border-radius:2px;transition:color .18s,background .18s,transform .18s}
 .organisation.home-demo .gw-image-nav a:hover,.organisation.home-demo .gw-image-nav a:focus-visible{color:#fff;background:#183b78;outline:2px solid #fff;outline-offset:1px;transform:translateY(-1px)}
@@ -446,3 +447,107 @@ img,video,iframe,svg{max-inline-size:100%}
 .personal-page .personal-project-card:hover,.personal-page .personal-skill:hover,.personal-page .personal-experience-grid article:hover,.personal-page .personal-insight-grid article:hover{box-shadow:0 20px 44px #10223b18}
 .personal-page .personal-project-card:focus-within,.personal-page .personal-skill:focus-within{outline:2px solid #c69b68;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.personal-page [data-personal-reveal]{opacity:1;transform:none;transition:none}.personal-page .personal-project-card,.personal-page .personal-skill,.personal-page .personal-experience-grid article,.personal-page .personal-insight-grid article{transition:none;transform:none}}
+
+/* GOODY WONDER — coherent page navigation and editorial information architecture */
+.organisation .nav{gap:18px}
+.organisation .nav-links{gap:clamp(8px,1.2vw,17px);font-size:.69rem;white-space:nowrap}
+.organisation .site-header{z-index:30}
+.organisation .gw-hero-art{aspect-ratio:16/8.4;overflow:hidden}
+.organisation .gw-hero-art img{width:100%;height:112%;object-fit:cover;object-position:center bottom;transform:translateY(-10.7%)}
+.organisation .gw-image-nav{display:none!important}
+.organisation .main-site-escape{display:flex}
+.organisation .site-header .nav-links a{padding:8px 0;border-bottom:1px solid transparent}
+.organisation .site-header .nav-links a:hover,.organisation .site-header .nav-links a[aria-current=page]{border-color:var(--accent)}
+.gw-editorial-hero{padding:clamp(44px,7vw,90px) 0;background:#f7f4ed}
+.gw-editorial-hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.gw-editorial-copy h1{margin:0 0 20px;font:600 clamp(3.2rem,6vw,6rem)/.91 "Cormorant Garamond",Georgia,serif;letter-spacing:-.045em;color:#18243a;max-width:720px}
+.gw-editorial-lead{max-width:560px;color:#647080;font-size:.98rem;line-height:1.9}
+.gw-editorial-copy .button{margin-top:18px}
+.gw-editorial-image{position:relative;overflow:hidden;background:#d7d1c5;box-shadow:0 25px 65px #18243a20;aspect-ratio:16/11}
+.gw-editorial-image img{width:100%;height:100%;object-fit:cover}
+.gw-editorial-image>span{position:absolute;left:18px;bottom:18px;padding:9px 12px;background:#18243ae8;color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.16em}
+.gw-purpose-section{padding:clamp(58px,8vw,100px) 0;background:#fffdf8}
+.gw-purpose-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(28px,6vw,90px)}
+.gw-purpose-grid h2,.gw-editorial-heading h2,.gw-about-image-band h2,.gw-about-cta h2{font:600 clamp(2.7rem,5vw,4.5rem)/.94 "Cormorant Garamond",Georgia,serif;letter-spacing:-.035em;color:#18243a;margin:0}
+.gw-purpose-copy{max-width:730px}
+.gw-purpose-statement{font:500 clamp(1.4rem,2.5vw,2rem)/1.4 "Cormorant Garamond",Georgia,serif;color:#243b5b;margin:0 0 18px}
+.gw-purpose-copy p:last-child{color:#68717e;line-height:1.9;margin:0}
+.gw-principles-section{padding:clamp(60px,8vw,100px) 0;background:#f0ede5}
+.gw-editorial-heading{max-width:780px;margin-bottom:34px}
+.gw-editorial-heading h2{margin:0 0 14px}
+.gw-editorial-heading>p:last-child{color:#68717e;line-height:1.8;max-width:620px}
+.gw-principle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:1px solid #d6d0c5}
+.gw-principle-card{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid #d6d0c5}
+.gw-principle-card>span,.gw-process-grid article>span{font-size:.66rem;font-weight:800;letter-spacing:.14em;color:#b17d4c}
+.gw-principle-card h3,.gw-process-grid h3,.gw-category-grid h3,.gw-location-grid h3,.gw-insight-grid h3{font:600 clamp(1.55rem,2.4vw,2.2rem)/1 "Cormorant Garamond",Georgia,serif;color:#18243a;margin:0 0 9px}
+.gw-principle-card p,.gw-process-grid p,.gw-category-grid p,.gw-location-grid p,.gw-insight-grid p{color:#68717e;font-size:.84rem;line-height:1.8;margin:0}
+.gw-process-section{padding:clamp(60px,8vw,100px) 0;background:#18243a;color:#fff}
+.gw-editorial-heading.light h2{color:#fff}
+.gw-editorial-heading.light .eyebrow{color:#e2b56e}
+.gw-process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.gw-process-grid article{padding:22px 18px;border-top:1px solid #68768a;background:linear-gradient(180deg,#ffffff0a,transparent)}
+.gw-process-grid h3{color:#fff;margin:22px 0 10px}
+.gw-process-grid p{color:#c4cbd5}
+.gw-about-image-band{padding:clamp(48px,7vw,84px) 0;background:#e8e2d7}
+.gw-about-image-band .container{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,70px);align-items:center}
+.gw-about-image-band img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.gw-about-image-band h2{margin:0 0 14px}
+.gw-about-image-band p:last-child{color:#68717e;line-height:1.8}
+.gw-about-cta{padding:clamp(52px,7vw,86px) 0;background:#e8d9c1}
+.gw-about-cta .container{display:flex;align-items:center;justify-content:space-between;gap:35px}
+.gw-about-cta h2{max-width:620px;margin-bottom:12px}
+.gw-about-cta p:not(.eyebrow){max-width:610px;color:#596272}
+.gw-editorial-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.gw-demo-disclosure{padding-top:18px;padding-bottom:18px;color:#85817a;font-size:.68rem;line-height:1.7}
+.gw-category-grid,.gw-location-grid,.gw-insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gw-category-grid>a,.gw-location-grid article,.gw-insight-grid article{padding:28px;background:#fffdf8;border:1px solid #ddd8ce;box-shadow:0 12px 30px #18243a0a;transition:transform .3s,box-shadow .3s}
+.gw-category-grid>a:hover,.gw-location-grid article:hover,.gw-insight-grid article:hover{transform:translateY(-5px);box-shadow:0 20px 42px #18243a18}
+.gw-category-grid>a>span,.gw-location-grid article>span,.gw-insight-grid article>span{display:block;margin-bottom:28px;color:#b17d4c;font-size:.65rem;font-weight:800;letter-spacing:.14em}
+.gw-category-grid b{display:inline-block;margin-top:22px;color:#a46e42;font-size:.72rem}
+.gw-faq-hero-mark{height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#172943,#304b66);color:#fff}
+.gw-faq-hero-mark span{font:500 2rem "Cormorant Garamond",serif;letter-spacing:.16em}
+.gw-faq-hero-mark strong{font:600 clamp(3rem,6vw,5rem) "Cormorant Garamond",serif;letter-spacing:.04em}
+.gw-faq-hero-mark small{font-size:.58rem;letter-spacing:.2em;color:#e7c27d}
+.gw-faq-list{max-width:900px}
+.gw-faq-list details{padding:22px 0;border-bottom:1px solid #d9d3c8}
+.gw-faq-list summary{cursor:pointer;list-style:none;font:600 clamp(1.35rem,2.2vw,1.8rem) "Cormorant Garamond",serif;color:#18243a}
+.gw-faq-list summary::-webkit-details-marker{display:none}
+.gw-faq-list summary:after{content:"+";float:right;color:#b17d4c;font:400 1.4rem Arial}
+.gw-faq-list details[open] summary:after{content:"−"}
+.gw-faq-list details p{max-width:760px;color:#68717e;line-height:1.85}
+.sub-theme-toggle{flex:0 0 auto;border:1px solid currentColor;background:transparent;color:inherit;padding:8px 11px;font:700 .68rem var(--gw-body,"Manrope",Arial,sans-serif);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.sub-theme-toggle:hover{background:#c58b52;color:#17243a;border-color:#c58b52}
+.personal-nav-wrap .sub-theme-toggle{margin-left:10px}
+@media(max-width:1050px){.organisation .nav-links{gap:8px;font-size:.63rem}.organisation .brand{font-size:1.75rem}}
+@media(max-width:820px){.organisation .nav{flex-wrap:wrap;padding:12px 0}.organisation .nav-links{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:8px 0}.organisation .sub-theme-toggle{margin-left:auto}.gw-editorial-hero-grid,.gw-purpose-grid,.gw-about-image-band .container{grid-template-columns:1fr}.gw-editorial-image{max-height:440px}.gw-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.gw-principle-grid,.gw-category-grid,.gw-location-grid,.gw-insight-grid{grid-template-columns:1fr}.gw-about-cta .container{align-items:flex-start;flex-direction:column}.gw-editorial-copy h1{font-size:clamp(3rem,13vw,4.4rem)}}
+@media(max-width:520px){.gw-process-grid{grid-template-columns:1fr}.organisation .nav-links{gap:15px}.personal-nav-wrap{flex-wrap:wrap}.personal-nav-wrap .sub-theme-toggle{margin-left:0}}
+/* Shared dark appearance across Personal, School and Organisational demonstration sites. */
+html[data-subtheme="dark"] body{background:#0d1420;color:#e9e6df}
+html[data-subtheme="dark"] .site-shell{background:#0d1420;color:#e9e6df}
+html[data-subtheme="dark"] .site-header{background:rgba(15,23,35,.96);border-color:#344052}
+html[data-subtheme="dark"] .top-note{background:#090f18;color:#e5c78e}
+html[data-subtheme="dark"] .brand,html[data-subtheme="dark"] .nav-links a,html[data-subtheme="dark"] .personal-brand,html[data-subtheme="dark"] .personal-nav a{color:#eee9df}
+html[data-subtheme="dark"] .brand small,html[data-subtheme="dark"] .footer-note{color:#aeb8c5}
+html[data-subtheme="dark"] .main-site-escape{background:#121d2c;color:#e8e2d7;border-color:#334256}
+html[data-subtheme="dark"] .page-head,html[data-subtheme="dark"] .section,html[data-subtheme="dark"] .section.alt,html[data-subtheme="dark"] .gw-collection,html[data-subtheme="dark"] .gw-detail-hero,html[data-subtheme="dark"] .gw-concept-story,html[data-subtheme="dark"] .gw-purpose-section,html[data-subtheme="dark"] .gw-editorial-hero{background:#111b29;color:#e9e6df}
+html[data-subtheme="dark"] .gw-principles-section,html[data-subtheme="dark"] .gw-about-image-band{background:#172334;color:#e9e6df}
+html[data-subtheme="dark"] .gw-process-section,html[data-subtheme="dark"] .gw-interior-section{background:#080f19}
+html[data-subtheme="dark"] .gw-purpose-grid h2,html[data-subtheme="dark"] .gw-editorial-heading h2,html[data-subtheme="dark"] .gw-about-image-band h2,html[data-subtheme="dark"] .gw-about-cta h2,html[data-subtheme="dark"] .gw-editorial-copy h1,html[data-subtheme="dark"] .gw-principle-card h3,html[data-subtheme="dark"] .gw-category-grid h3,html[data-subtheme="dark"] .gw-location-grid h3,html[data-subtheme="dark"] .gw-insight-grid h3,html[data-subtheme="dark"] .gw-faq-list summary,html[data-subtheme="dark"] .gw-concept-copy h3{color:#f0e9dd}
+html[data-subtheme="dark"] .gw-purpose-copy p,html[data-subtheme="dark"] .gw-editorial-heading>p:last-child,html[data-subtheme="dark"] .gw-principle-card p,html[data-subtheme="dark"] .gw-category-grid p,html[data-subtheme="dark"] .gw-location-grid p,html[data-subtheme="dark"] .gw-insight-grid p,html[data-subtheme="dark"] .gw-concept-copy p,html[data-subtheme="dark"] .gw-demo-disclosure{color:#b8c2ce}
+html[data-subtheme="dark"] .gw-category-grid>a,html[data-subtheme="dark"] .gw-location-grid article,html[data-subtheme="dark"] .gw-insight-grid article,html[data-subtheme="dark"] .gw-concept-card,html[data-subtheme="dark"] .card,html[data-subtheme="dark"] .feature,html[data-subtheme="dark"] .contact-panel{background:#1a2738;border-color:#354459;color:#e9e6df}
+html[data-subtheme="dark"] .gw-principle-grid,html[data-subtheme="dark"] .gw-principle-card,html[data-subtheme="dark"] .gw-faq-list details{border-color:#344358}
+html[data-subtheme="dark"] .gw-process-grid h3{color:#f2ecdf}
+html[data-subtheme="dark"] .gw-process-grid p,html[data-subtheme="dark"] .gw-faq-list details p,html[data-subtheme="dark"] .page-head p{color:#bac4d0}
+html[data-subtheme="dark"] .gw-about-cta{background:#27364a}
+html[data-subtheme="dark"] .gw-about-cta p:not(.eyebrow){color:#c4ccd5}
+html[data-subtheme="dark"] input,html[data-subtheme="dark"] select,html[data-subtheme="dark"] textarea{background:#121d2c;color:#f0ece4;border-color:#435269}
+html[data-subtheme="dark"] .site-footer{background:#080f19;color:#e9e6df;border-color:#354459}
+html[data-subtheme="dark"] .sub-theme-toggle{border-color:#73839a;color:#f0e9dd}
+html[data-subtheme="dark"] .personal-page,html[data-subtheme="dark"] .school{background:#0d1420;color:#e9e6df}
+html[data-subtheme="dark"] .personal-page :is(section,.personal-section,.personal-project-card,.personal-skill,.personal-education-grid>*,.personal-timeline article,.personal-experience-grid article,.personal-insight-grid article,.personal-contact-grid>*),html[data-subtheme="dark"] .school :is(section,.school-card,.school-experience-card,.school-pathway-grid>*,.school-faq-grid>*,.school-faq-list details){background-color:#121d2c;color:#e9e6df}
+html[data-subtheme="dark"] .personal-page :is(h1,h2,h3,h4,p,li,span),html[data-subtheme="dark"] .school :is(h1,h2,h3,h4,p,li,span){color:inherit}
+html[data-subtheme="dark"] .personal-page :is(.personal-nav-wrap,.personal-header),html[data-subtheme="dark"] .school .site-header{background:#101a28;border-color:#344358}
+html[data-subtheme="dark"] .personal-page :is(.personal-about,.personal-section-heading),html[data-subtheme="dark"] .school :is(.school-section,.school-final-cta){background:#111b29}
+html[data-subtheme="dark"] .personal-page a,html[data-subtheme="dark"] .school a{color:inherit}
+@media(prefers-reduced-motion:reduce){.gw-category-grid>a,.gw-location-grid article,.gw-insight-grid article{transition:none}}
