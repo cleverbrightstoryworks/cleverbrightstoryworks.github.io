@@ -91,7 +91,8 @@
       '.pricing-cards > *, .maintenance-cards > *, .resource-guides > *, ' +
       '.contact-layout > *, .resource-guide, .price-row, .team-card, ' +
       '.home-service-card, .live-demo-home-grid article, ' +
-      '.illustration-series-card, .illustration-series-section .series-heading > *, ' +
+      '.illustration-series-card, .illustration-portfolio-card, .illustration-showcase-heading > *, ' +
+      '.illustration-book-layout, .illustration-artwork-frame, .illustration-series-section .series-heading > *, ' +
       '.illustration-brief > *, .illustration-process-grid > *, .illustration-about-grid > *'
     );
     const parallaxTargets = document.querySelectorAll(
