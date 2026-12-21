@@ -90,10 +90,12 @@
       '.prose > *, .policy-draft > *, .faq-list > *, .team-grid > *, ' +
       '.pricing-cards > *, .maintenance-cards > *, .resource-guides > *, ' +
       '.contact-layout > *, .resource-guide, .price-row, .team-card, ' +
-      '.home-service-card, .live-demo-home-grid article'
+      '.home-service-card, .live-demo-home-grid article, ' +
+      '.illustration-series-card, .illustration-series-section .series-heading > *, ' +
+      '.illustration-brief > *, .illustration-process-grid > *, .illustration-about-grid > *'
     );
     const parallaxTargets = document.querySelectorAll(
-      '.hero-visual img, .portfolio-figure img, .image-pair img, ' +
+      '.hero-visual img, .portfolio-figure img, .image-pair img, .illustration-hero-art img, ' +
       '.home-service-art img, .live-demo-home-image img'
     );
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
