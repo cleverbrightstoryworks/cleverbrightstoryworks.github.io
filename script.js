@@ -179,6 +179,15 @@
 
   const status = form.querySelector('[data-form-status]');
   const submitButton = form.querySelector('button[type="submit"]');
+  // Surface native browser validation failures on desktop as well as mobile.
+  form.addEventListener('invalid', event => {
+    const field = event.target;
+    if (status) {
+      const label = field.labels?.[0]?.textContent?.trim() || field.name || 'A required field';
+      status.textContent = label + ' needs attention before your enquiry can be sent.';
+      status.className = 'form-status error';
+    }
+  }, true);
   const channelSelect = form.querySelector('[name="preferred_contact"]');
   const channelFields = {
     WhatsApp: form.querySelector('[name="whatsapp_number"]'),
