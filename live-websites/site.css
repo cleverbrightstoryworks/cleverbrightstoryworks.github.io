@@ -73,3 +73,12 @@ img,video,iframe,svg{max-inline-size:100%}
  .site-shell .hero{grid-template-columns:minmax(0,1fr);min-width:0}
  .site-shell h1,.site-shell h2,.site-shell h3{overflow-wrap:anywhere}
 }
+
+/* Founder portrait: visually remove the white matte against the hero photograph */
+.personal-hero-visual .personal-hero-person{
+  background:transparent!important;
+  mix-blend-mode:multiply;
+  isolation:auto;
+  object-fit:contain;
+  object-position:center bottom;
+}
