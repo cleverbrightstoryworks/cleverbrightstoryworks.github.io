@@ -82,3 +82,12 @@ img,video,iframe,svg{max-inline-size:100%}
   object-fit:contain;
   object-position:center bottom;
 }
+
+/* New supplied Clever Okpo header artwork — use the complete artwork without cropping */
+.personal-hero-image{position:relative;width:100%;margin:0;padding:0;overflow:hidden;background:#142541;line-height:0}
+.personal-hero-image>img{display:block;width:100%;height:auto;max-width:none;object-fit:contain}
+.personal-header-hotspot{position:absolute;display:block;top:81.1%;height:7.5%;z-index:2;border-radius:2px;background:transparent;outline-offset:3px}
+.personal-header-work{left:6.6%;width:16.5%}
+.personal-header-contact{left:24%;width:14.2%}
+.personal-header-hotspot:focus-visible{outline:2px solid #fff}
+@media(max-width:600px){.personal-header-hotspot{top:81%;height:8%}.personal-header-work{left:6.5%;width:16.7%}.personal-header-contact{left:24%;width:14.3%}}
