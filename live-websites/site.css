@@ -91,3 +91,12 @@ img,video,iframe,svg{max-inline-size:100%}
 .personal-header-contact{left:24%;width:14.2%}
 .personal-header-hotspot:focus-visible{outline:2px solid #fff}
 @media(max-width:600px){.personal-header-hotspot{top:81%;height:8%}.personal-header-work{left:6.5%;width:16.7%}.personal-header-contact{left:24%;width:14.3%}}
+
+/* Full-width supplied CleverBright International School header artwork */
+.school-hero-image{position:relative;width:100%;margin:0;padding:0;overflow:hidden;background:#172746;line-height:0}
+.school-hero-image>img{display:block;width:100%;height:auto;max-width:none;object-fit:contain}
+.school-header-hotspot{position:absolute;display:block;top:82%;height:9%;z-index:2;border-radius:999px;background:transparent;outline-offset:3px}
+.school-header-admissions{left:7.5%;width:21.7%}
+.school-header-campus{left:30.7%;width:21.7%}
+.school-header-hotspot:focus-visible{outline:2px solid #fff}
+@media(max-width:600px){.school-header-hotspot{top:81.5%;height:9.5%}.school-header-admissions{left:7.5%;width:21.7%}.school-header-campus{left:30.7%;width:21.7%}}
