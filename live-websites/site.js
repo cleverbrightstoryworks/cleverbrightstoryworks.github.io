@@ -48,4 +48,24 @@ if (schoolRoot) {
   }
 }
 
+
+/* Goody Wonder: accessible reveals and restrained pointer gesture dynamics */
+const gwRoot=document.querySelector('.organisation');
+if(gwRoot){
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reveal=gwRoot.querySelectorAll('.gw-hero-art,.gw-visual-section,.gw-art-link,.page-head > *, .property-card,.contact-panel,.feature');
+ if(reduce||!('IntersectionObserver' in window)){reveal.forEach(el=>el.classList.add('gw-visible'));}
+ else{
+  reveal.forEach((el,i)=>{el.setAttribute('data-gw-reveal','');el.style.setProperty('--gw-delay',(i%4)*80+'ms');});
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('gw-visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+  reveal.forEach(el=>observer.observe(el));
+ }
+ if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  gwRoot.querySelectorAll('.property-card,.gw-art-link').forEach(card=>{
+   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(1100px) rotateX('+(-y*1.8).toFixed(2)+'deg) rotateY('+(x*1.8).toFixed(2)+'deg) translateY(-3px)';});
+   card.addEventListener('pointerleave',()=>{card.style.removeProperty('transform');});
+  });
+ }
+}
+
 })();
