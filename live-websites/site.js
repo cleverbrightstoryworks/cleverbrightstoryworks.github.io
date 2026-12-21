@@ -79,4 +79,28 @@ if(enquiryForm){
  const locationField=enquiryForm.querySelector('[name="Preferred area"]');
  if(params.get('concept')&&locationField)locationField.value='Enquiry about '+params.get('concept');
 }
+
+/* Personal portfolio: lazy-load image-backed project panels and reveal content as it enters view. */
+const personalRoot=document.querySelector('.personal-page');
+if(personalRoot){
+ const reducePersonal=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const revealPersonal=personalRoot.querySelectorAll('.personal-about-copy > *, .personal-portrait-wrap, .personal-section-heading > *, .personal-device-showcase, .personal-project-card, .personal-skill, .personal-education-grid > *, .personal-timeline article, .personal-experience-grid article, .achievement-feature > *, .personal-insight-banner, .personal-insight-grid article, .personal-contact-grid > *, .personal-footer .personal-section-inner > *');
+ if(reducePersonal||!('IntersectionObserver' in window)){revealPersonal.forEach(el=>el.classList.add('personal-visible'));}
+ else{
+  revealPersonal.forEach((el,i)=>{el.setAttribute('data-personal-reveal','');el.style.setProperty('--personal-delay',(i%4)*65+'ms');});
+  const personalRevealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('personal-visible');personalRevealObserver.unobserve(entry.target);}});},{threshold:.12,rootMargin:'0px 0px -32px 0px'});
+  revealPersonal.forEach(el=>personalRevealObserver.observe(el));
+ }
+ const personalBackgrounds=personalRoot.querySelectorAll('[data-personal-bg]');
+ const loadPersonalBackground=el=>{const src=el.getAttribute('data-personal-bg');if(src&&!el.dataset.personalBgLoaded){el.style.backgroundImage='url("'+src+'")';el.dataset.personalBgLoaded='true';}};
+ if('IntersectionObserver' in window){const personalImageObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){loadPersonalBackground(entry.target);personalImageObserver.unobserve(entry.target);}});},{rootMargin:'220px 0px'});personalBackgrounds.forEach(el=>personalImageObserver.observe(el));}
+ else{personalBackgrounds.forEach(loadPersonalBackground);}
+ if(!reducePersonal&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  personalRoot.querySelectorAll('.personal-project-card,.personal-skill,.personal-experience-grid article,.personal-insight-grid article').forEach(card=>{
+   card.addEventListener('pointermove',event=>{const rect=card.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;card.style.transform='perspective(1000px) rotateX('+(-y*2.1).toFixed(2)+'deg) rotateY('+(x*2.1).toFixed(2)+'deg) translateY(-3px)';});
+   card.addEventListener('pointerleave',()=>card.style.removeProperty('transform'));
+  });
+ }
+}
+
 })();
