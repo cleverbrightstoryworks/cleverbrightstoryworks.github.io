@@ -22,7 +22,8 @@ Images and styles used by one page live under `assets/pages/<page-name>/`. Curre
 `assets/archive/` is reserved for confirmed unused images and code. Do not move files there until all HTML, CSS, JavaScript, live demos and metadata have been checked. Record each original path and reason in an inventory.
 
 ## Separate projects
-- `live-websites/` — standalone client/demo websites; each project keeps its own assets.
+- `live-websites/shared/` — common CSS and JavaScript used by the personal, school and organisational demos.
+- `live-websites/<project>/` — standalone client/demo websites; each project keeps its own assets and project-specific code.
 - `studio-tools/` — internal tools, separate from the public site.
 
 ## Safe editing rule
