@@ -1,3 +1,9 @@
-# Shared images
+# Shared image collections
 
-Store brand assets and image files used by more than one main-site page here. Use descriptive, lowercase filenames where practical. Update all references before moving an existing file.
+- `brand/` — CleverBright logo used throughout the main site.
+- `services/` — artwork shared by homepage and service pages.
+- `portfolio/` — portfolio cards and live-demo showcase images.
+- `illustration-portfolio/` — illustration and book artwork shared by illustration, services and portfolio.
+- `legal/` — shared legal/policy header images.
+
+Only put an image here when more than one page uses it. One-page artwork belongs in `assets/pages/<page-name>/images/`.
