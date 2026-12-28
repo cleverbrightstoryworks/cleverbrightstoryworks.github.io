@@ -1,12 +1,23 @@
 # Page-specific assets
 
-Each page may have a folder named after its route, for example:
+Each page's unique images, CSS and JavaScript live under its own route folder.
 
-- `homepage/images/`
-- `about/images/`
-- `industries/images/`
-- `portfolio/images/`
-- `services/images/`
-- `illustration/images/`
+Current folders:
+- `about/`
+- `book-marketing/`
+- `contact/`
+- `faq/`
+- `homepage/`
+- `industries/`
+- `illustration/`
+- `market-research/`
+- `portfolio/`
+- `pricing/`
+- `privacy/`
+- `refunds/`
+- `resources/`
+- `school-website-design/`
+- `services/`
+- `testimonials/`
 
-Keep page-specific styles and scripts alongside that page's assets. Root-level HTML routes are intentionally retained to preserve existing public URLs.
+Main HTML routes remain at repository root so existing public URLs do not change.
