@@ -1,27 +1,29 @@
 # CleverBright StoryWorks — Repository Guide
 
-## Main website
-The public studio website is served from the repository root. Its HTML routes remain at the root so existing links and search-engine URLs continue to work.
+## Main website routes
+Main website HTML files remain in the repository root to preserve public URLs and search indexing.
 
 ## Shared code
-- `assets/shared/css/styles.css` — global styles for the main studio website.
-- `assets/shared/js/script.js` — shared navigation, theme and site interactions.
-- `assets/shared/js/cms.js` and `cms-config.js` — resources/CMS support shared scripts.
+- `assets/shared/css/styles.css` — global site stylesheet.
+- `assets/shared/js/script.js` — shared site interactions.
+- `assets/shared/js/cms.js` and `cms-config.js` — resources/CMS support.
 
-## Page-specific code
-- `assets/pages/illustration/illustration.css` — illustration page styling.
+## Shared image collections
+- `assets/shared/images/brand/` — CleverBright logo used throughout the main site.
+- `assets/shared/images/services/` — service artwork shared by homepage and service pages.
+- `assets/shared/images/portfolio/` — portfolio and homepage showcase images.
+- `assets/shared/images/illustration-portfolio/` — artwork shared by illustration, services and portfolio.
+- `assets/shared/images/legal/` — shared legal/policy hero imagery.
 
-## Page images
-Use `assets/pages/<page-name>/images/` for artwork used by only one page. When an image is used by multiple pages, place it in `assets/shared/images/` or a clearly named shared collection folder.
+## Page-specific assets
+Images and styles used by one page live under `assets/pages/<page-name>/`. Current folders include homepage, about, book-marketing, contact, faq, industries, illustration, market-research, portfolio, pricing, privacy, refunds, resources, school-website-design, services and testimonials.
 
-## Unused or retired assets
-Do not delete assets merely because they are not currently referenced. After checking all HTML, CSS, JavaScript and live demo pages, move confirmed unused items into `assets/archive/unused-images/` or `assets/archive/unused-code/`. Keep a note of the original path and reason for archiving.
+## Archive policy
+`assets/archive/` is reserved for confirmed unused images and code. Do not move files there until all HTML, CSS, JavaScript, live demos and metadata have been checked. Record each original path and reason in an inventory.
 
-## Live website demonstrations
-`live-websites/` contains separate demo projects. Keep each demo self-contained in its own folder; do not mix its assets with the main studio website.
-
-## Studio tools
-`studio-tools/` contains internal tools and should remain separate from public site pages.
+## Separate projects
+- `live-websites/` — standalone client/demo websites; each project keeps its own assets.
+- `studio-tools/` — internal tools, separate from the public site.
 
 ## Safe editing rule
-When moving an asset, update every reference in HTML, CSS, JavaScript, manifests and metadata first. Verify the affected page and its mobile layout before deleting the original path.
+When moving an asset, update every HTML, CSS, JavaScript, social-preview and manifest reference before removing the original. Verify affected pages after each move.
