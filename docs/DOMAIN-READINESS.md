@@ -20,6 +20,13 @@ This document is preparation only. The domain has not been purchased or verified
 - No GitHub Actions workflow directory was present on the inspected `main` branch. A demonstration branch adds its own validation workflow; that is not a domain deployment workflow.
 - The healthcare and hospitality demonstrations are being reviewed in separate pull requests. Their merge state must be checked before final sitemap generation.
 
+
+### Baseline sitemap inventory (checked 2027-01-01)
+
+The current `main` branch sitemap contains 20 absolute URL entries. They cover the homepage; about, services, portfolio, industries, pricing, resources, FAQ, contact and partnerships pages; privacy, terms, refunds and copyright pages; five service-detail pages; and the personal demonstration entry point. The exact list remains in the tracked `sitemap.xml` and should be regenerated from the final public-page inventory at cutover rather than mechanically replacing the hostname in every entry.
+
+The current `robots.txt` allows crawling and declares the GitHub Pages sitemap URL. The current sitemap does not yet include the healthcare or hospitality demonstration routes; their pull requests remain separate and must be reviewed for merge status and intended indexing before any sitemap change. Both demonstrations are intentionally `noindex,follow` and must remain excluded from the canonical sitemap unless that policy is deliberately changed.
+
 ## Work to complete only after domain ownership is confirmed
 
 1. Confirm the exact registered hostname and registrar account access.
