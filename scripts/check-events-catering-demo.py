@@ -27,7 +27,7 @@ if not errors:
         "mobile navigation controls": 'aria-controls="primary-nav"' in html and 'aria-expanded="false"' in html,
         "navigation script": 'src="events.js" defer' in html,
         "reduced-motion support": "prefers-reduced-motion:reduce" in css,
-        "fictional disclosure": "Fictional events and catering website demonstration" in html and "Gather & Co. is fictional" in readme,
+        "fictional disclosure": "Fictional events and catering website concept" in html and "Gather & Co. is fictional" in readme,
         "contact links": "../../contact.html" in html,
         "Escape closes menu and restores focus": 'event.key === "Escape"' in js and "toggle.focus()" in js,
         "menu state is exposed": 'setAttribute("aria-expanded"' in js,
@@ -41,4 +41,4 @@ if errors:
     print("\n".join(errors))
     sys.exit(1)
 
-print("Events and catering demonstration checks passed.")
+print("Events and catering concept checks passed.")
