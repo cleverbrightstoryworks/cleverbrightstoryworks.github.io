@@ -28,8 +28,8 @@ for (const page of pages) {
   for (const match of source.matchAll(/\b(?:href|src|poster)\s*=\s*["']([^"']+)["']/gi)) {
     resolveLocalReference(match[1], page);
   }
-  for (const match of source.matchAll(/url\(\s*["']?([^)"']+)["']?\s*\)/gi)) {
-    resolveLocalReference(match[1], page);
+  for (const match of source.matchAll(/url\(\s*(?:"([^"]+)"|'([^']+)'|([^)]*))\s*\)/gi)) {
+    resolveLocalReference(match[1] ?? match[2] ?? match[3] ?? "", page);
   }
 }
 
