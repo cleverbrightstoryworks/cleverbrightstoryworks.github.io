@@ -26,5 +26,8 @@ Images and styles used by one page live under `assets/pages/<page-name>/`. Curre
 - `live-websites/<project>/` — standalone client/demo websites; each project keeps its own assets and project-specific code.
 - `studio-tools/` — internal tools, separate from the public site.
 
+## Custom domain readiness
+See [docs/DOMAIN-READINESS.md](docs/DOMAIN-READINESS.md) for the planned `cleverbrightstoryworks.com.ng` migration checklist. It documents current hostname dependencies and the safe cutover sequence; it does not configure DNS or change the live hostname.
+
 ## Safe editing rule
 When moving an asset, update every HTML, CSS, JavaScript, social-preview and manifest reference before removing the original. Verify affected pages after each move.
