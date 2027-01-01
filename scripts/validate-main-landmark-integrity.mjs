@@ -8,6 +8,7 @@ const files = [
   "live-websites/organisational/index.html",
   "live-websites/healthcare/index.html",
   "live-websites/hospitality/index.html",
+  "live-websites/events-catering/index.html",
 ];
 
 const failures = [];
