@@ -28,3 +28,9 @@ Images and styles used by one page live under `assets/pages/<page-name>/`. Curre
 
 ## Safe editing rule
 When moving an asset, update every HTML, CSS, JavaScript, social-preview and manifest reference before removing the original. Verify affected pages after each move.
+
+
+## Custom domain readiness
+
+- [Domain launch runbook](./docs/DOMAIN-LAUNCH-RUNBOOK.md)
+- [Domain readiness baseline](./docs/DOMAIN-READINESS.md)
