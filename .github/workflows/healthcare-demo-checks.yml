@@ -1,0 +1,31 @@
+name: Healthcare demonstration checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "live-websites/healthcare/**"
+      - "scripts/validate-healthcare-demo.mjs"
+      - ".github/workflows/healthcare-demo-checks.yml"
+  push:
+    branches: [demo/healthcare-sector-showcase]
+    paths:
+      - "live-websites/healthcare/**"
+      - "scripts/validate-healthcare-demo.mjs"
+      - ".github/workflows/healthcare-demo-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate healthcare demonstration
+        run: node scripts/validate-healthcare-demo.mjs
