@@ -28,8 +28,8 @@ if not errors:
         "reduced-motion support": "prefers-reduced-motion:reduce" in css,
         "Escape-key menu close": "event.key==='Escape'" in js,
         "outside-click menu close": "!nav.contains(event.target)" in js,
-        "fictional-property disclosure": "Maison Solenne is fictional" in readme,
-        "booking limitation disclosure": "not a hotel booking system" in readme,
+        "fictional-property disclosure": "Maison Solenne is a fictional boutique hospitality brand" in readme,
+        "booking limitation disclosure": "not to a hotel booking system" in readme,
     }
     for label, passed in required.items():
         if not passed:
@@ -48,7 +48,7 @@ if not errors:
             errors.append(f"Broken local link: {href}")
 
 if errors:
-    print("\n".join(f"ERROR: {item}" for item in errors))
+    print("\\n".join(f"ERROR: {item}" for item in errors))
     sys.exit(1)
 
 print("Hospitality demonstration static checks passed.")
