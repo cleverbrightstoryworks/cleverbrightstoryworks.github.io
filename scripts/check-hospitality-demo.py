@@ -48,7 +48,7 @@ if not errors:
             errors.append(f"Broken local link: {href}")
 
 if errors:
-    print("\\n".join(f"ERROR: {item}" for item in errors))
+    print("\n".join(f"ERROR: {item}" for item in errors))
     sys.exit(1)
 
 print("Hospitality demonstration static checks passed.")
