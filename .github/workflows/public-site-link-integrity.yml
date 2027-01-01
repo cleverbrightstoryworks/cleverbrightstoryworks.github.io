@@ -25,3 +25,5 @@ jobs:
           node-version: 24
       - name: Validate root-site local links and assets
         run: node scripts/validate-public-site-links.mjs
+      - name: Validate main landmark integrity on key pages
+        run: node scripts/validate-main-landmark-integrity.mjs
