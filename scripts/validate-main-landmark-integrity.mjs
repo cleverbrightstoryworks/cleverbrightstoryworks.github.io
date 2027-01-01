@@ -14,8 +14,8 @@ const files = [
 const failures = [];
 for (const file of files) {
   const source = fs.readFileSync(path.resolve(file), "utf8");
-  const opens = (source.match(/<main\\b/gi) ?? []).length;
-  const closes = (source.match(/<\\/main\\s*>/gi) ?? []).length;
+  const opens = source.split("<main").length - 1;
+  const closes = source.split("</main>").length - 1;
   if (opens !== 1 || closes !== 1) {
     failures.push(`${file}: expected one <main> and one </main>; found ${opens} and ${closes}`);
   }
