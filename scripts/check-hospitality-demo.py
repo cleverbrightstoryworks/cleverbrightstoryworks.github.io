@@ -28,7 +28,7 @@ if not errors:
         "reduced-motion support": "prefers-reduced-motion:reduce" in css,
         "Escape-key menu close": "event.key==='Escape'" in js,
         "outside-click menu close": "!nav.contains(event.target)" in js,
-        "fictional-property disclosure": "Maison Solenne is a fictional boutique hospitality brand" in readme,
+        "fictional-property disclosure": "CleverBright Hotels and Suites is a fictional hospitality brand" in readme,
         "booking limitation disclosure": "not to a hotel booking system" in readme,
     }
     for label, passed in required.items():
