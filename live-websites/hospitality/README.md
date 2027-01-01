@@ -1,6 +1,6 @@
-# Maison Solenne — Hospitality Website Demonstration
+# CleverBright Hotels and Suites — Hospitality Website Demonstration
 
-Maison Solenne is a fictional boutique hospitality brand created to demonstrate a responsive website experience for hotels, lodges and retreats.
+CleverBright Hotels and Suites is a fictional hospitality brand created to demonstrate a responsive website experience for hotels, lodges and retreats.
 
 ## Included
 - Responsive guest journey covering the stay, accommodation, dining, experiences and practical guest information.
@@ -10,7 +10,7 @@ Maison Solenne is a fictional boutique hospitality brand created to demonstrate 
 - Search-engine exclusion metadata (noindex,follow) because the property and all content are fictional.
 
 ## Important boundaries
-- Maison Solenne is not a real property.
+- CleverBright Hotels and Suites is not a real property.
 - No rooms, rates, availability, restaurant, location, policies or booking service are represented.
 - Enquiry links lead to CleverBright StoryWorks, not to a hotel booking system.
 - A real client launch requires verified property information, approved imagery, rates, policies, location, accessibility details, contact channels and booking-provider integration.
