@@ -1,6 +1,6 @@
-# Gather & Co. — Events and Catering Demonstration
+# Gather & Co. — Events and Catering Concept
 
-A fictional, non-bookable events and catering website demonstration by CleverBright StoryWorks.
+A fictional, non-bookable events and catering website concept by CleverBright StoryWorks.
 
 ## Scope
 - Responsive single-page experience for celebrations, business events and private dining.
@@ -11,4 +11,4 @@ A fictional, non-bookable events and catering website demonstration by CleverBri
 ## Important boundaries
 Gather & Co. is fictional. This is not a real event company, caterer, venue or booking service. No real availability, prices, menus, dietary guarantees, service areas or event capacity are represented. All content and imagery are illustrative. A real operator must approve and supply all service, allergen, pricing, location and booking information before publication.
 
-The page uses `noindex,follow` and is intended as a portfolio demonstration, not a public business listing.
+The page uses `noindex,follow` and is intended as a portfolio concept, not a public business listing.
