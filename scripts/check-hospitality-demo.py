@@ -28,6 +28,9 @@ if not errors:
         "reduced-motion support": "prefers-reduced-motion:reduce" in css,
         "Escape-key menu close": "event.key==='Escape'" in js,
         "outside-click menu close": "!nav.contains(event.target)" in js,
+        "focus enters opened menu": "nav.querySelector('a')?.focus()" in js,
+        "focus returns to menu control on Escape": "if(focus)menu.focus()" in js,
+        "menu exposes expanded state": "aria-expanded" in js and "setAttribute('aria-expanded','false')" in js,
         "fictional-property disclosure": "CleverBright Hotels and Suites is a fictional hospitality brand" in readme,
         "booking limitation disclosure": "not to a hotel booking system" in readme,
     }
