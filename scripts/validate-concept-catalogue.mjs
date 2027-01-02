@@ -4,12 +4,12 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const concepts = [
-  { name: "Personal", route: "live-websites/personal/index.html", indexed: true },
-  { name: "School", route: "live-websites/school/index.html", indexed: false },
-  { name: "Organisation", route: "live-websites/organisational/index.html", indexed: false },
-  { name: "Healthcare", route: "live-websites/healthcare/index.html", indexed: false },
-  { name: "Hospitality", route: "live-websites/hospitality/index.html", indexed: false },
-  { name: "Events and catering", route: "live-websites/events-catering/index.html", indexed: false },
+  { name: "Personal", route: "live-websites/personal/index.html", indexed: true, homepage: true, portfolio: true },
+  { name: "School", route: "live-websites/school/index.html", indexed: false, homepage: true, portfolio: false },
+  { name: "Organisation", route: "live-websites/organisational/index.html", indexed: false, homepage: true, portfolio: true },
+  { name: "Healthcare", route: "live-websites/healthcare/index.html", indexed: false, homepage: true, portfolio: true },
+  { name: "Hospitality", route: "live-websites/hospitality/index.html", indexed: false, homepage: true, portfolio: true },
+  { name: "Events and catering", route: "live-websites/events-catering/index.html", indexed: false, homepage: true, portfolio: true },
 ];
 const failures = [];
 const requiredNavigationPages = ["index.html", "portfolio.html"];
@@ -57,7 +57,9 @@ for (const page of requiredNavigationPages) {
   }
   const html = fs.readFileSync(fullPath, "utf8");
   for (const concept of concepts) {
-    if (!html.includes(concept.route)) failures.push(`${page}: missing link to ${concept.name} concept`);
+    const required = page === "index.html" ? concept.homepage : concept.portfolio;
+    if (required && !html.includes(concept.route)) failures.push(`${page}: missing link to ${concept.name} concept`);
+    if (!required && html.includes(concept.route)) failures.push(`${page}: unexpected link to ${concept.name} concept before release approval`);
   }
 }
 
