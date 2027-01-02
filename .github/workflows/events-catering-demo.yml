@@ -1,0 +1,28 @@
+name: Events and Catering Concept Checks
+
+on:
+  pull_request:
+    paths:
+      - "live-websites/events-catering/**"
+      - "scripts/check-events-catering-demo.py"
+      - ".github/workflows/events-catering-demo.yml"
+  push:
+    branches: [main]
+    paths:
+      - "live-websites/events-catering/**"
+      - "scripts/check-events-catering-demo.py"
+      - ".github/workflows/events-catering-demo.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate events and catering concept
+        run: python scripts/check-events-catering-demo.py
