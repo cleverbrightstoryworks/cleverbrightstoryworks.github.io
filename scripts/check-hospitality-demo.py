@@ -54,4 +54,4 @@ if errors:
     print("\n".join(f"ERROR: {item}" for item in errors))
     sys.exit(1)
 
-print("Hospitality demonstration static checks passed.")
+print("Hospitality concept static checks passed.")
