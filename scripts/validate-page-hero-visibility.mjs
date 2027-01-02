@@ -44,13 +44,15 @@ for (const file of htmlFiles) {
   }
 
   for (const theme of ['light', 'dark']) {
-    const match = hero.match(new RegExp('--header-' + theme + '\\s*:\\s*url\\(\\s*([\"\\\'])(.*?)\\1\\s*\\)', 'i'));
+    const match = hero.match(new RegExp('--header-' + theme + '\\s*:\\s*url\\(\\s*([\\x22\\x27])(.*?)\\1\\s*\\)', 'i'));
     if (!match) {
       failures.push(file + ': page hero is missing its ' + theme + '-theme Canva artwork reference.');
       continue;
     }
-    const raw = match[1].trim().replace(/^['"]|['"]$/g, '');
-    const relative = raw.startsWith('/') ? raw.slice(1) : raw;
+    const raw = match[2].trim();
+    let decoded;
+    try { decoded = decodeURIComponent(raw); } catch { decoded = raw; }
+    const relative = decoded.startsWith('/') ? decoded.slice(1) : decoded;
     const assetPath = path.resolve(root, relative);
     if (!assetPath.startsWith(root + path.sep) || !fs.existsSync(assetPath)) {
       failures.push(file + ': ' + theme + '-theme Canva artwork is missing: ' + raw);
