@@ -1,0 +1,35 @@
+name: Prospect pipeline template validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/prospect-pipeline-template.csv'
+      - 'scripts/validate-prospect-pipeline-template.mjs'
+      - '.github/workflows/prospect-pipeline-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'data/prospect-pipeline-template.csv'
+      - 'scripts/validate-prospect-pipeline-template.mjs'
+      - '.github/workflows/prospect-pipeline-validation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prospect-pipeline-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Validate prospect pipeline CSV schema and scoring
+        run: node scripts/validate-prospect-pipeline-template.mjs
