@@ -25,3 +25,5 @@ jobs:
           node-version: 24
       - name: Validate root-site local links and assets
         run: node scripts/validate-public-site-links.mjs
+      - name: Validate six website concept entry points
+        run: node scripts/validate-concept-catalogue.mjs
