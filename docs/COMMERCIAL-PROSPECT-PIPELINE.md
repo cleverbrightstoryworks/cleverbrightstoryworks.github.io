@@ -27,11 +27,13 @@ Use the live Pricing page as the current public reference. Prices are indicative
 - Landing Page: US$150–$250 / ₦180,000–₦300,000.
 - Basic Website: US$300–$550 / ₦350,000–₦650,000.
 - Premium Website: US$600–$1,200+ / ₦700,000–₦1,500,000+.
-- Maintenance: refer to the current Pricing page and confirm scope before quoting.
+- School website options: US$216 (approximately ₦300,000) for the starting option and US$647 (approximately ₦900,000) for the standard option. These do not imply student/parent portals, online payments, records or results systems; those are separately scoped backend systems.
+- Maintenance: CleverBright Essential US$20 / ₦25,000 per month; Website Care Standard US$40 / ₦50,000 per month; Website Care Professional US$80 / ₦100,000 per month. Confirm the exact included update limits, platform suitability and written scope before quoting.
+- Additional digital service ranges shown on the Pricing page are explicitly provisional test ranges; do not present them as settled fixed prices without owner review.
 - Domain registration, hosting, paid software, premium licences, stock assets and third-party charges are separate unless expressly included.
 - E-commerce, payment gateways, school portals, result systems, accounts, dashboards, databases and custom applications require discovery and a separate written scope.
 
-Never quote a final price from a prospect record alone. Confirm the deliverables, content readiness, integrations, ownership, timeline and exclusions first.
+Never quote a final price from a prospect record alone. Confirm the deliverables, content readiness, integrations, ownership, timeline and exclusions first. The published figures are planning ranges, not live exchange-rate conversions or guaranteed quotes. Project-specific written quotations control.
 
 ## 3. Prospect research standard
 
