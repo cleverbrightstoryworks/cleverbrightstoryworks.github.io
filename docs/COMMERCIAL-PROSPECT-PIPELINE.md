@@ -114,3 +114,7 @@ Store only business-relevant information needed for qualification and follow-up.
 ## 9. Research batch acceptance criteria
 
 A future 40–50 organisation research batch is complete only when each row meets the research standard, includes source evidence and date, has a reasoned score, and is not a duplicate. Empty or unverified fields must remain blank or marked “not verified”; never fill them by guessing.
+
+## 10. Research batch operating plan
+
+Use `docs/PROSPECT-RESEARCH-BATCH-PLAN.md` for the proposed 40–50 organisation geographic and sector allocation, evidence hierarchy, candidate acceptance rules and quality-control gates. Existing warm leads must be tracked separately from newly researched prospects.
