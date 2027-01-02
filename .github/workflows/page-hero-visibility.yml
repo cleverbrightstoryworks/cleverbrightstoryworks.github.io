@@ -1,0 +1,31 @@
+name: Page Hero Visibility
+on:
+  pull_request:
+    paths:
+      - '*.html'
+      - 'assets/shared/css/styles.css'
+      - 'scripts/validate-page-hero-visibility.mjs'
+      - '.github/workflows/page-hero-visibility.yml'
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'assets/shared/css/styles.css'
+      - 'scripts/validate-page-hero-visibility.mjs'
+      - '.github/workflows/page-hero-visibility.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate page hero visibility
+        run: node scripts/validate-page-hero-visibility.mjs

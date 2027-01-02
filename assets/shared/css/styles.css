@@ -389,27 +389,46 @@ html[data-theme="dark"] .lead,html[data-theme="dark"] .muted,html[data-theme="da
 }
 
 
-/* Header banners are the artwork itself; keep page text available to assistive technology. */
+/* Editorial page banners: retain the artwork while keeping the page title and intro visible. */
 .page-hero[data-header-light]{
-  min-height:clamp(140px,31.25vw,420px);
+  display:flex;
+  align-items:center;
+  min-height:clamp(300px,31.25vw,420px);
   aspect-ratio:16/5;
   padding:0;
   text-align:left;
 }
 .page-hero[data-header-light]::after{display:none}
 .page-hero[data-header-light] .wrap.narrow{
-  position:absolute!important;
-  width:1px!important;
-  height:1px!important;
-  padding:0!important;
-  margin:-1px!important;
-  overflow:hidden!important;
-  clip:rect(0,0,0,0)!important;
-  clip-path:inset(50%)!important;
-  white-space:nowrap!important;
-  border:0!important;
+  position:relative;
+  z-index:1;
+  width:min(850px,calc(100% - 44px));
+  height:auto;
+  padding:clamp(42px,6vw,76px) 0;
+  margin-inline:auto;
+  overflow:visible;
+  clip:auto;
+  clip-path:none;
+  white-space:normal;
+  border:0;
 }
+.page-hero[data-header-light] .eyebrow,
+.page-hero[data-header-light] h1,
+.page-hero[data-header-light] .lead{
+  position:relative;
+}
+.page-hero[data-header-light] .lead{max-width:720px}
 .page-hero[data-header-light] .hero-actions{display:none!important}
+@media(max-width:700px){
+  .page-hero[data-header-light]{
+    min-height:0;
+    aspect-ratio:auto;
+  }
+  .page-hero[data-header-light] .wrap.narrow{
+    width:calc(100% - 30px);
+    padding:54px 0 45px;
+  }
+}
 
 
 /* Industries sector grid */
