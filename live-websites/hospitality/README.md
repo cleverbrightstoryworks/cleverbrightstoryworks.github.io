@@ -1,6 +1,6 @@
-# CleverBright Hotels and Suites — Hospitality Website Demonstration
+# CleverBright Hotels and Suites — Hospitality Website Concept
 
-CleverBright Hotels and Suites is a fictional hospitality brand created to demonstrate a responsive website experience for hotels, lodges and retreats.
+CleverBright Hotels and Suites is a fictional hospitality brand created as a responsive website concept for hotels, lodges and retreats.
 
 ## Included
 - Responsive guest journey covering the stay, accommodation, dining, experiences and practical guest information.
@@ -21,4 +21,4 @@ CleverBright Hotels and Suites is a fictional hospitality brand created to demon
 3. Follow each in-page navigation link and confirm the destination section is visible below the sticky header.
 4. Confirm all enquiry links lead to the CleverBright contact page.
 5. Check image loading, contrast, keyboard focus and reduced-motion behaviour.
-6. Keep this demonstration excluded from search indexing unless the brand is replaced with a real, approved client project.
+6. Keep this concept excluded from search indexing unless the brand is replaced with a real, approved client project.
