@@ -27,3 +27,5 @@ jobs:
         run: node scripts/validate-public-site-links.mjs
       - name: Validate six website concept entry points
         run: node scripts/validate-concept-catalogue.mjs
+      - name: Validate main landmark integrity on key pages
+        run: node scripts/validate-main-landmark-integrity.mjs
