@@ -15,9 +15,12 @@ if (/\.page-hero\[data-header-light\]\s+\.wrap\.narrow\s*\{[^}]*clip-path\s*:\s*
   failures.push('Shared page-hero content is still clipped from visual display.');
 }
 
-const imageLayer = css.match(/\.page-hero\[data-header-light\]::before\s*\{([^}]*)\}/g)?.at(-1) ?? '';
-const overlayLayer = css.match(/\.page-hero\[data-header-light\]::after\s*\{([^}]*)\}/g)?.at(-1) ?? '';
-const contentLayer = css.match(/\.page-hero\[data-header-light\]\s+\.wrap\.narrow\s*\{([^}]*)\}/g)?.at(-1) ?? '';
+const imageRules = [...css.matchAll(/\.page-hero\[data-header-light\]::before\s*\{([^}]*)\}/g)];
+const overlayRules = [...css.matchAll(/\.page-hero\[data-header-light\]::after\s*\{([^}]*)\}/g)];
+const contentRules = [...css.matchAll(/\.page-hero\[data-header-light\]\s+\.wrap\.narrow\s*\{([^}]*)\}/g)];
+const imageLayer = imageRules.at(-1)?.[1] ?? '';
+const overlayLayer = overlayRules.map(rule => rule[1]).find(body => /z-index\s*:\s*1\s*;/.test(body)) ?? '';
+const contentLayer = contentRules.at(-1)?.[1] ?? '';
 if (!/z-index\s*:\s*0\s*;/.test(imageLayer) || !/background-image\s*:\s*var\(--header-light\)/.test(imageLayer)) {
   failures.push('Canva artwork layer is not explicitly placed in the visible foreground stack.');
 }
@@ -41,7 +44,7 @@ for (const file of htmlFiles) {
   }
 
   for (const theme of ['light', 'dark']) {
-    const match = hero.match(new RegExp('--header-' + theme + '\\s*:\\s*url\\(([^)]+)\\)', 'i'));
+    const match = hero.match(new RegExp('--header-' + theme + '\\s*:\\s*url\\(\\s*([\"\\\'])(.*?)\\1\\s*\\)', 'i'));
     if (!match) {
       failures.push(file + ': page hero is missing its ' + theme + '-theme Canva artwork reference.');
       continue;
